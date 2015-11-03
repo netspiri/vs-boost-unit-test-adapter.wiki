@@ -1,4 +1,4 @@
-# Building the Boost Unit Test Adapter solution
+# Building the Boost Unit Test Adapter Solution
 
 ## General Notes
 
