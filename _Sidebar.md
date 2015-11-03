@@ -1,4 +1,7 @@
 [Home](Home)  
+
+---
+
 [User Manual](User-Manual)  
 [Version History](Version-History)  
 [Troubleshooting](Troubleshooting)  
