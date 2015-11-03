@@ -44,7 +44,7 @@ The Boost Unit Test adapter is versioned via the _source.extension.vsixmanifest_
 
 ![image](resources/images/source_extension_vsixmanifest.png)  
 
-The version number consists of four segments, namely: __\<major version>.\<minor version>.\<revision>.\<build number>__ and always needs to be updated manually.  It is important to remember to update the version number when generating an updated package because in case the extension is already installed with the same version number, the updated package cannot be installed. Please refer this [MSDN page](https://msdn.microsoft.com/en-us/library/dd997169.aspx) for more info on how to update a Visual Studio Extension.
+The version number consists of four segments, namely: __``<major version>``.``<minor version>``.``<revision>``.``<build number>``__ and always needs to be updated manually.  It is important to remember to update the version number when generating an updated package because in case the extension is already installed with the same version number, the updated package cannot be installed. Please refer this [MSDN page](https://msdn.microsoft.com/en-us/library/dd997169.aspx) for more info on how to update a Visual Studio Extension.
 
 Owners of the master branch should update the build number whenever a commit is done on the master branch. This is useful to identify any issues originating from a particular build revision. Build numbers are to be used only for development purposes and when releasing pre-built binaries (for example on the [Visual Studio Gallery](https://visualstudiogallery.msdn.microsoft.com/5f4ae1bd-b769-410e-8238-fb30beda987f)), the build number should be always 0.
 
