@@ -303,7 +303,7 @@ As soon as tests are executed, in case memory leaks are detected, the specific t
 
 #### Specifying a Test Execution Timeout
 
-Limiting test execution time can be configured via the ```<TimeoutMilliseconds>``` configuration option. The configuration value specifies the amount of time in milliseconds each test case is allowed to run. By default, this option is set to ```-1``` implying that tests are allowed to run indefinitely.
+Limiting test execution time can be configured via the ```<ExecutionTimeoutMilliseconds>``` configuration option. The configuration value specifies the amount of time in milliseconds each test case is allowed to run. By default, this option is set to ```-1``` implying that tests are allowed to run indefinitely.
 
 The below snippet shows a test scenario where a test execution lasted more than the configured 1000ms (i.e. 1 second)
 
