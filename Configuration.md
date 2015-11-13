@@ -67,6 +67,12 @@ In order to keep the settings file as simple to read and use, external test runn
         <!--
         ExternalTestRunner - Describes the discovery and test execution mechanisms for Boost Test executables using a custom runner implementation. Refer to 'Additional Sample Configuration Files' for sample configurations.
         -->
+        <!--
+        TestBatchStrategy - Determines how tests should be grouped for execution.
+        Possible values: Source, TestSuite, TestCase.
+        Default: TestCase.
+        -->
+        <TestBatchStrategy>TestSuite</TestBatchStrategy>
 
 	</BoostTest>
 
