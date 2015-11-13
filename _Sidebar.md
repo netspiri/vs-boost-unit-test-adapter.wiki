@@ -3,6 +3,7 @@
 ---
 
 [User Manual](User-Manual)  
+[Configuration](Configuration)
 [Version History](Version-History)  
 [Troubleshooting](Troubleshooting)  
 
