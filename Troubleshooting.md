@@ -92,3 +92,7 @@ In case a _.runsettings_ file is being used in which configuration in relation t
 
 ```
 Visual studio will request the Boost Unit Test adapter to run the tests in code coverage mode, irrespective whether the user requested the code coverage analysis or not.  This behaviour will occur even if the specific Visual Studio version being utilized does not have support for code coverage analysis (the feature is only available in Visual Studio Ultimate or in Visual Studio Premium).  This will have the effect as documented in section [Analyzing code coverage for boost tests](User-Manual#analyzing-code-coverage-for-boost-tests) of the readme, where the standard output, the standard error and the memory leak information will not be made available. The suggested workaround is to make use of a different _.runsettings_ configuration file, not containing a code coverage configuration section, whilst execution code not for coverage analysis purposes.
+
+## Filing Issues
+
+If you identify any issue with the Boost Unit Test Adapter, feel free to open a new issue. Ideally, the Boost library version number and the Boost Unit Test Adapter version number are listed in the issue report so that it makes it easier to reproduce the issue.
