@@ -338,12 +338,18 @@ By default, the Boost UTF and the Boost unit test adapter catches system errors.
 
 Please refer to the _catch_system_errors_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information.
 
-
 #### Enable Floating Point Exceptions
 
 The Boost UTF framework allows for trapping floating point exceptions. In order to enable this functionality through the Boost unit test adapter, set the  ```<DetectFloatingPointExceptions>``` configuration option to ```true``` (or ```1```).
 
 Please refer to the _detect_fp_exceptions_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information.
+
+#### Configure Test Batching Strategy
+
+By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the ```<TestBatchStrategy>``` configuration option. This can be set to either:
+* `Source` - When a test case is to be executed, all tests defined within the same test module (executable/dll) are executed.
+* `TestSuite` - When test cases are to be executed, all tests defined within the same test suite are executed in one process.
+* `TestCase` - Default behavoiur. Test cases are executed in an individual process.
 
 #### Utilization of an External Test Runner
 
