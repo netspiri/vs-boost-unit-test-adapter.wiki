@@ -30,3 +30,13 @@ During AppVeyor setup, build environment differences were encountered which requ
 - Dump RDP connection details as recommended in AppVeyor's _[RDP to build worker](http://www.appveyor.com/docs/how-to/rdp-to-build-worker)_ article and inspect the build machine.
 
 For further information, refer to [AppVeyor](http://www.appveyor.com)'s [Documentation](http://www.appveyor.com/docs).
+
+## Downloading a Development Build
+
+In order to download an in-development build, simply:
+1. Navigate to the [project's AppVeyor page](https://ci.appveyor.com/project/guwirth/vs-boost-unit-test-adapter).
+2. Select a build job from the `History` tab. Alternatively, make use of the `Latest Build` tab which is selected by default.
+3. Select a build job. Currently `Release` and `Debug` are available, each of which represents a release and debug compilation respectively.
+4. From the `Artifacts` tab, download the produced VSIX.
+
+Please use in-development builds with caution. We recommend that on public release, an in-development build is uninstalled and the official release is downloaded and installed from the Visual Studio gallery.
