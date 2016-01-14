@@ -34,6 +34,7 @@ For further information, refer to [AppVeyor](http://www.appveyor.com)'s [Documen
 ## Downloading a Development Build
 
 In order to download an in-development build, simply:
+
 1. Navigate to the [project's AppVeyor page](https://ci.appveyor.com/project/guwirth/vs-boost-unit-test-adapter).
 2. Select a build job from the `History` tab. Alternatively, make use of the `Latest Build` tab which is selected by default.
 3. Select a build job. Currently `Release` and `Debug` are available, each of which represents a release and debug compilation respectively.
