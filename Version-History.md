@@ -28,7 +28,7 @@ Bug fixes:
 - The test execution time is set to be at least 1 tick long (because when the test execution time is very low Boost UTF does not register it) so that a successfully executed test is properly listed in the adapter.
 
 Build changes:  
-- The packages directory has been removed from source control and put under the control of NuGet (Nuget version 2.8.5 or later has to be utilized on the development machine)
+- The packages directory has been removed from source control and put under the control of NuGet (Nuget version 2.8.5 or later has to be utilized on the development machine). Thanks to @mwu-tow.
 
 ---
 ### Version 1.0.4.0
