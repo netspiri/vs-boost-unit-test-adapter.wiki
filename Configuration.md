@@ -12,8 +12,11 @@ In order to keep the settings file as simple to read and use, external test runn
 <?xml version="1.0" encoding="utf-8"?>
 <RunSettings>
 
-  <!-- General RunSettings Settings Section -->
-  <!-- Reference: https://msdn.microsoft.com/en-us/library/jj635153.aspx -->
+	<!-- General RunSettings Settings Section -->
+	<!-- Reference: https://msdn.microsoft.com/en-us/library/jj635153.aspx -->
+
+	<!-- Parallel Test Execution -->
+	<!-- Reference: http://blog.drorhelper.com/2015/12/vs2015-update-1-brings-back-parallel.html -->
 
 	<!-- Adapter Specific Settings Section -->
 
@@ -54,12 +57,14 @@ In order to keep the settings file as simple to read and use, external test runn
 
         <!--
         CatchSystemErrors - Set to 'true'|'1' to enable Boost Test's catch_system_errors.
+				Default: 'true'|'1'
         Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html
         -->
         <CatchSystemErrors>true</CatchSystemErrors>
 
         <!--
         DetectFloatingPointExceptions - Set to 'true'|'1' to enable Boost Test's detect_fp_exceptions.
+				Default: 'false'|'0'
         Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/detect_fp_exceptions.html
         -->
         <DetectFloatingPointExceptions>true</DetectFloatingPointExceptions>
@@ -67,13 +72,59 @@ In order to keep the settings file as simple to read and use, external test runn
         <!--
         ExternalTestRunner - Describes the discovery and test execution mechanisms for Boost Test executables using a custom runner implementation. Refer to 'Additional Sample Configuration Files' for sample configurations.
         -->
-				
+				<!-- <ExternalTestRunner /> -->
+
         <!--
         TestBatchStrategy - Determines how tests should be grouped for execution.
         Possible values: Source, TestSuite, TestCase.
-        Default: TestCase.
+        Default: TestCase
         -->
         <TestBatchStrategy>TestSuite</TestBatchStrategy>
+
+        <!--
+        UseListContent - Set to 'true'|'1' to allow the use of '--list_content=DOT' for test discovery. This is only executed if the test module is deemed safe to call (i.e. contains the list_content debug symbol).
+        Default: 'true'|'1'
+        Reference: http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html
+        -->
+        <UseListContent>true</UseListContent>
+
+        <!--
+        ForceListContent - Forces the use of '--list_content=DOT' even if the test module is not recognized as a safe module.
+				Default: 'false'|'0'
+        -->
+        <ForceListContent>false</ForceListContent>
+
+        <!--
+        WorkingDirectory - Determines the working directory which is to be used during the discovery/execution of the test module. If the test module is executed within a Visual Studio test adapter session, the Working Directory defined in the 'Debug' property sheet configuration overrides this value.
+        -->
+        <WorkingDirectory>C:\</WorkingDirectory>
+
+        <!--
+        EnableStdOutRedirection - Enables/Disables standard output redirection. Note that if disabled, memory leak detection is implicitly disabled.
+        Default: 'true'|'1'
+        -->
+        <EnableStdOutRedirection>true</EnableStdOutRedirection>
+
+        <!--
+        EnableStdErrRedirection - Enables/Disables standard error redirection.
+        Default: 'true'|'1'
+        -->
+        <EnableStdErrRedirection>true</EnableStdErrRedirection>
+
+        <!--
+        Filters - Define a series of regular expression patterns which determine which test modules should be taken into consideration for discovery/execution.
+        Default: All test modules are taken into consideration.
+        -->
+        <Filters>
+        	<Include>
+        		<!-- Include all executables located under 'tests' subdirectories -->
+        		<Pattern>tests\\[^\\]+?.exe$</Pattern>
+        	</Include>
+        	<Exclude>
+        		<!-- Exclude all DLL shared libraries -->
+        		<Pattern>.dll$</Pattern>
+        	</Exclude>
+        </Filters>
 
 	</BoostTest>
 
@@ -84,3 +135,5 @@ In order to keep the settings file as simple to read and use, external test runn
 - [Sample](resources/runsettings/sample.runsettings)
 - [External Test Runner - External Discovery Process](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType1.runsettings)
 - [External Test Runner - Embedded Test List](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType2.runsettings)
+- [External Test Runner - List Content List](resources/runsettings/sample-ExternalTestRunner.ListContent.runsettings)
+- [Test Filters](resources/runsettings/sample-TestFilters.runsettings)

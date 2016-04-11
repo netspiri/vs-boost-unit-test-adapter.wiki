@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+    <!-- Test Framework Configuration -->
+    <!-- <RunConfiguration /> -->
+
+    <!-- Data Collection Configuration -->
+    <!-- <DataCollectionRunSettings /> -->
+
+    <!-- BoostTest Adapter Configuration -->
+    <BoostTest>
+        <Filters>
+            <Include>
+								<!-- Include all executables located under 'tests' subdirectories -->
+                <Pattern>tests\\[^\\]+?.exe$</Pattern>
+            </Include>
+						<Exclude>
+								<!-- Exclude all DLL shared libraries -->
+                <Pattern>.dll$</Pattern>
+            </Exclude>
+        </Filters>
+    </BoostTest>
+</RunSettings>
