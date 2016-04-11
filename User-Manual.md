@@ -11,7 +11,6 @@
     * [Optional One-time Settings](#optional-one-time-settings)  
   + [Uninstallation](#uninstallation)  
 - [Quick Start](#quick-start)  
-- [Supported Boost Test Macros](#supported-boost-test-macros)  
 - [Usage](#usage)  
   + [Add a New Boost Project Using the Boost Unit Test Project Template](#add-a-new-boost-project-using-the-boost-unit-test-project-template)  
   + [Add a New Boost Unit Test File Using the Boost Unit Test File Template](#add-a-new-boost-unit-test-file-using-the-boost-unit-test-file-template)  
@@ -34,6 +33,9 @@
       + [Disable Catching of System Errors](#disable-catching-of-system-errors)
       + [Enable Floating Point Exceptions](#enable-floating-point-exceptions)
       + [Configure Test Batching Strategy](#configure-test-batching-strategy)
+      + [Filtering Tests](#filtering-tests)
+      + [Disable List Content Discovery](#disable-list-content-discovery)
+      + [Force List Content Discovery](#force-list-content-discovery)
       + [Utilization of an External Test Runner](#utilization-of-an-external-test-runner)
           + [Tests discovery configuration](#tests-discovery-configuration)
           + [Tests execution configuration](#tests-execution-configuration)
@@ -112,20 +114,6 @@ In case multiple Boost library versions are utilized, when naming the environmen
 - Run the test cases by using the _Run All_ option. As a result, the units tests cases are executed and the corresponding results are updated. The green tick symbolizes that the test case has passed. In case the test case failed (due to failed assertions or memory leaks) the test icon will be red. In case of other failures, the icon will be a yellow triangle.
 - Selecting a test case will provide additional information regarding execution duration, failed assertions, test output and test duration.
 
-### Supported Boost Test Macros
-
-The [Boost Unit Test Framework](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf.html) supports a number of macros but for the scope of the Boost Unit Test Adapter only the below subset of macros are relevant:
-
-| Macro Name                         | Boost Documentation Reference                  |
-| ---------------------------------- | ---------------------------------------------- |
-| BOOST_AUTO_TEST_CASE               | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)           |
-| BOOST_AUTO_TEST_SUITE              | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)           |
-| BOOST_AUTO_TEST_SUITE_END          | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)           |
-| BOOST_FIXTURE_TEST_SUITE           | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/fixture/test-suite-shared.html)       |
-| BOOST_FIXTURE_TEST_CASE            | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/fixture/per-test-case.html)        |
-| BOOST_AUTO_TEST_CASE_TEMPLATE      | [Webpage Link](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-case-template.html)  |
-
-
 ## Usage
 
 ### Add a New Boost Project Using the Boost Unit Test Project Template
@@ -198,7 +186,7 @@ The test cases can be grouped by any of the four options given in the table belo
 | Group Type    | Description |
 | ------------- | ----------- |
 | Project       | Groups test cases according to its project’s name. |
-| Traits/Suites | Groups test cases according to the suite it belongs to. |
+| Traits/Suites | Groups test cases according to the suite and label it belongs to. |
 | Outcome       | Groups test cases by execution results: Failed Tests, Skipped Tests, and Passed Tests. |
 | Duration      | Groups test cases by execution time: Fast (\<100 ms), Medium (>100 ms), and Slow (>1sec). |
 | Class         | Unsupported by the Boost Unit Test Adapter. |
@@ -208,7 +196,7 @@ The test cases can be grouped by any of the four options given in the table belo
 
 - Grouping by Traits/Suites:  
 __[Available for MS Visual Studio 2012 Update 2 and onwards]__
-By selecting the Traits option in the Test Explorer Window, the test cases are grouped via the test suite they fall under. If any of the test cases does not belong to any test suite, then it falls under the Master Test Suite.  
+By selecting the Traits option in the Test Explorer Window, the test cases are grouped via the test suite they fall under and any labels which are used as decoration. If any of the test cases does not belong to any test suite, then it falls under the Master Test Suite.  
 ![image](resources/images/group_by_traits.png)  
 
 - Grouping by Outcome:  
@@ -352,7 +340,21 @@ Please refer to the _detect_fp_exceptions_ [Boost Runtime Configuration](http://
 By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the ```<TestBatchStrategy>``` configuration option. This can be set to either:
 * `Source` - When a test case is to be executed, all tests defined within the same test module (executable/dll) are executed.
 * `TestSuite` - When test cases are to be executed, all tests defined within the same test suite are executed in one process.
-* `TestCase` - Default behavoiur. Test cases are executed in an individual process.
+* `TestCase` - Default behaviour. Test cases are executed in an individual process.
+
+#### Filtering Tests
+
+The Boost Test Adapter is notified once an exe or dll module is successfully compiled by Visual Studio in order to discover tests. To avoid searching all possible compiled modules (which is a common scenario when using solutions consisting of both tests and non-test modules), modules can be filtered via ```<Filters>```. Filters are regular-expression patterns applied on a compiled modules fully-qualified path (e.g. `C:\path\to\test.exe`) and can be used to determine whether a module is included or excluded.
+
+For further information on how to configure filters, please refer to [sample _.runsettings_ configuration](Configuration#Boost-Unit-Test-Adapter-Sample-Configuration).
+
+#### Disable List Content Discovery
+
+By default, the Boost Unit Test Adapter will utilise the built-in `--list_content=DOT` listing mechanism (introduced in Boost Test 3, Boost 1.59) to discover tests. This discovery mechanism can be disabled to force the use of test discovery via source code parsing by setting the ```<UseListContent>``` configuration option to `false`.
+
+#### Force List Content Discovery
+
+In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content` and benefit from improved discovery, set the ```<ForceListContent>``` configuration option to `true`.
 
 #### Utilization of an External Test Runner
 
@@ -362,14 +364,22 @@ The example configuration described in this section will make use of the sister 
 
 ##### Tests Discovery Configuration
 
-The discovery phase of the tests can be done/configured in two ways:
+The discovery phase of the tests can be done/configured in 3 ways:
 
-* The first option is for the Boost Unit Test Adapter to issue a command to External Test Runner so as to initiate the discovery process.  This command is configured by the inclusion of the information element ```<DiscoveryCommandLine>``` as shown in the XML _.runsettings_ configuration snippet below.  
+* The easiest, and recommended option, is to utilise Boost Test's new `--list_content` feature. This discovery method is implicitly used if the `<DiscoveryCommandLine>` and `<DiscoveryFileMap>` configuration values are omitted i.e.:
+
+```xml
+<ExternalTestRunner type=".dll">
+	<ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
+</ExternalTestRunner>
+```
+
+* The second option is for the Boost Unit Test Adapter to issue a command to External Test Runner so as to initiate the discovery process.  This command is configured by the inclusion of the information element ```<DiscoveryCommandLine>``` as shown in the XML _.runsettings_ configuration snippet below.  
 
 ```xml
 <ExternalTestRunner type=".dll">
 	<DiscoveryCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" --list-debug "{out}"</DiscoveryCommandLine>
-    <ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
+  <ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
 </ExternalTestRunner>
 ```
    Before initiating the discovery process, the Boost Unit Test Adapter will read the contents of the ```<DiscoveryCommandLine>``` information element and replace the sub-string __{source}__ with the full path of the project for which the discovery is required and replace the sub-string __{out}__ with the full file path where the Boost Unit Test Adapter would like to have the generated XML file generated at, containing the enumeration of the tests in the Boost Unit Test Framework format. An example of the command generated is shown here below.
@@ -407,7 +417,15 @@ The Boost Unit Test Adapter will issue the generated command and upon the proces
 ## Limitations
 
 - If the [log redirection functionality](http://www.boost.org/doc/libs/1_45_0/libs/test/doc/html/utf/user-guide/test-output/log-ct-config.html) of Boost test is used, the Boost Unit Test Adapter will not work. This is due to the fact that adapter internally uses the redirected log output.
-- Test discovery for Boost Test exe modules makes use of an in-built C++ parser specifically written to detect the Boost Unit Test Framework macros as listed in the section [Supported Boost Test Macros](#supported-boost-test-macros), which acts on the un-preprocessed source code.  The in-built parser has not been written to support all the language caveats possible and so a number of limitations exist (and hence are areas of possible future work). The known limitations (but actually not limited to) with this regard are:  
+- Source code test discovery for Boost Test exe modules makes use of an in-built C++ parser specifically written to detect the Boost Unit Test Framework macros listed below:
+ - [`BOOST_AUTO_TEST_CASE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)
+ - [`BOOST_AUTO_TEST_SUITE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)
+ - [`BOOST_AUTO_TEST_SUITE_END`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-suite.html)
+ - [`BOOST_FIXTURE_TEST_SUITE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/fixture/test-suite-shared.html)
+ - [`BOOST_FIXTURE_TEST_CASE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/fixture/per-test-case.html)
+ - [`BOOST_AUTO_TEST_CASE_TEMPLATE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-case-template.html)
+
+ The in-built parser has not been written to support all the language caveats possible and so a number of limitations exist (and hence are areas of possible future work). The known limitations (but actually not limited to) with this regard are:  
   1.  ```#include``` directives are ignored.  This means that if for example ```#defines``` are defined, undefined or redefined within the _included_ files, these will be ignored. This also means if these defines (defined within the _included_ files) are utilized for any conditional inclusions or exclusions within the source code being parsed for the Boost Unit Test macros, the test might be included or excluded erroneously.
   2. The __Stringizing__ (_#_), the __Charzing__ and __Token-pasting__ (_##_) operators are not supported.
   3. Evaluation of __Multi-line defines__ such as in the case shown in the below code is not supported, but any symbol used in the defines (the token _VERSION_ in the below case) can be used on  ```#ifdef``` or ```#ifndef``` conditional in any subsequent code after the end of the Multi-line define.
@@ -423,8 +441,8 @@ The Boost Unit Test Adapter will issue the generated command and upon the proces
 9:     ...
 10:  #endif
 ```
-- Defining a pre-processing symbol for a specific source file as explained on [https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx](https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx) is not supported.  
-- The support for compiler predefined symbols as per [https://msdn.microsoft.com/en-us/library/b0084kay.aspx](https://msdn.microsoft.com/en-us/library/b0084kay.aspx) is limited. The only macros that are supported are ```__DATE__```,  ```__FILE__```, ```__LINE__```, ```__TIME__```, ```__TIMESTAMP__```, ```__COUNTER__```, ```__cplusplus```,  ```__FUNCDNAME__```, ```__FUNCSIG__```, ```__FUNCTION__```, ```_INTEGRAL_MAX_BITS```, ```_MSC_BUILD```, ```_MSC_FULL_VER```, ```_MSC_VER```, ```_WIN32R``` and can be utilized _only_ within the context of a ```#ifdef``` or a ```#ifndef``` conditional inclusions and _not_ for any text substitution.  This means that constructs like the below code snippet
+  4. Defining a pre-processing symbol for a specific source file as explained on [https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx](https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx) is not supported.  
+  5. The support for compiler predefined symbols as per [https://msdn.microsoft.com/en-us/library/b0084kay.aspx](https://msdn.microsoft.com/en-us/library/b0084kay.aspx) is limited. The only macros that are supported are ```__DATE__```,  ```__FILE__```, ```__LINE__```, ```__TIME__```, ```__TIMESTAMP__```, ```__COUNTER__```, ```__cplusplus```,  ```__FUNCDNAME__```, ```__FUNCSIG__```, ```__FUNCTION__```, ```_INTEGRAL_MAX_BITS```, ```_MSC_BUILD```, ```_MSC_FULL_VER```, ```_MSC_VER```, ```_WIN32R``` and can be utilized _only_ within the context of a ```#ifdef``` or a ```#ifndef``` conditional inclusions and _not_ for any text substitution.  This means that constructs like the below code snippet
 ```c++
 1: #ifdef _MSC_VER
 2:   .....
@@ -437,12 +455,10 @@ The Boost Unit Test Adapter will issue the generated command and upon the proces
 3: #endif
 ```  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;are not supported.  
-- Unable to evaluate macros such as ```$(OS)``` ( that evaluates to ```Windows_NT``` ) in the [Preprocessor definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property and/or in the [Undefine Preprocessor Definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property. Hence tests should not be written in a fashion that their inclusion or exclusion depends on such definitions.
-- The C++ code parser of the Boost Unit Test Adapter does require that the Boost macros (and their parameters) as listed in section [Supported Boost Test Macros](#supported-boost-test-macros) need to be written within the same line of code.  This means that macros along with its parameters cannot be separated by any type of line breaks.  If this rule is not followed the Boost Internal Test Adapter will not recognise the test correctly.  
-- Running the tests via the [VSTest.console](https://msdn.microsoft.com/en-us/library/jj155800.aspx) is not supported.
-- Test suites and/or test cases which are manually registered are not discovered for exe builds.  
-- Any spaces in the test suite name and/or the test case name (in case the test cases are registered manually) are not supported due to a limitation in the Boost Unit Test Framework in the handling of spaces when specifying the ``--run_test`` option via the command line.
-- ```BOOST_AUTO_TEST_CASE_TEMPLATE``` type lists containing a type which contains a space (e.g. ```unsigned int```) are not supported due to a limitation in the Boost Unit Test Framework in the handling of spaces when specifying the ``--run_test`` option via the command line.
+  6. Unable to evaluate macros such as ```$(OS)``` ( that evaluates to ```Windows_NT``` ) in the [Preprocessor definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property and/or in the [Undefine Preprocessor Definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property. Hence tests should not be written in a fashion that their inclusion or exclusion depends on such definitions.
+  7. Running tests via the [VSTest.console](https://msdn.microsoft.com/en-us/library/jj155800.aspx) is not supported via source code discovery.
+  8. Test suites and/or test cases which are manually registered cannot be discovered via source code discovery.  
+  9. ```BOOST_AUTO_TEST_CASE_TEMPLATE``` type lists containing a type which contains a space (e.g. ```unsigned int```) are not supported due to a limitation in the Boost Unit Test Framework in the handling of spaces when specifying the ``--run_test`` option via the command line.
 
 ## License
 
@@ -459,6 +475,7 @@ The Boost Unit Test Adapter makes use of the below list of dynamically linked li
 * [__Boost__](http://www.boost.org/) libraries and examples distributed under [Boost Software License, Version 1.0](http://www.boost.org/LICENSE_1_0.txt), which are used for the external Boost Unit Test Adapter.  The copyright statement for the examples utilized on which the external Boost Test Adapater is heavily based upon is __(C) Copyright Gennadiy Rozental 2005-2007__.
 * [__NUnit__](http://www.nunit.org/) which is a unit-testing framework and is used to test the core functionality of the Boost Unit Test Adapter.  The Boost Unit Test Adapter Unit Test project was written using NUnit 2.6.4 and is released under the [NUnit License](http://nunit.org/nuget/license.html). The legal copyright statement for NUnit is [__Portions Copyright © 2002-2012 Charlie Poole or Copyright © 2002-2004 James W. Newkirk, Michael C. Two, Alexei A. Vorontsov or Copyright © 2000-2002 Philip A. Craig__](http://nunit.org/nuget/license.html).
 * [__FakeItEasy v1.13.1__](http://fakeiteasy.github.io/) which is used so as to easily mock classes in the unit test project of the Boost Unit Test Adapter.  This component is released under the [MIT license](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt) and its the legal copyright statement is [__Copyright (c) FakeItEasy contributors. (fakeiteasy@hagne.se)__](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt).
+* [__ANTLR4__](http://www.antlr.org/) which was used to generate the DOT language parser and parse DOT content during runtime. The ANTLR4 runtime and the DOT language grammar components are released under the [BSD license](https://github.com/antlr/antlr4/blob/master/LICENSE.txt) and its the legal copyright statement is [__Copyright © 2015 Terence Parr, Sam Harwell__](https://github.com/antlr/antlr4/blob/master/LICENSE.txt)).
 
 ## Appendix
 
