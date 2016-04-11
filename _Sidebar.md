@@ -6,6 +6,7 @@
 [Configuration](Configuration)  
 [Version History](Version-History)  
 [Troubleshooting](Troubleshooting)  
+[FAQ](faq)
 
 ---
 
