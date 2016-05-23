@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <!-- Test Framework Configuration -->
+  <!-- <RunConfiguration /> -->
+
+  <!-- Data Collection Configuration -->
+  <!-- <DataCollectionRunSettings /> -->
+
+  <!-- BoostTest Adapter Configuration -->
+	<BoostTest>
+		<ForceListContent>true</ForceListContent>
+		<ExternalTestRunner type=".dll">
+			<ExecutionCommandLine>C:\boost.external.test.runner.exe --test "{source}" --init "init_unit_test" {boost-args}</ExecutionCommandLine>
+		</ExternalTestRunner>
+	</BoostTest>
+</RunSettings>

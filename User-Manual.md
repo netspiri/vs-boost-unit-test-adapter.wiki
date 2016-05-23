@@ -374,6 +374,8 @@ The discovery phase of the tests can be done/configured in 3 ways:
 </ExternalTestRunner>
 `
 
+This can be used with the [external test runner](https://github.com/boostorg/test/tree/develop/tools/console_test_runner) provided with the Boost Test implementation. For further details, please refer to the [sample configuration](resources/runsettings/sample-boost-external-test-runner.runsettings).
+
 * The second option is for the Boost Unit Test Adapter to issue a command to External Test Runner so as to initiate the discovery process.  This command is configured by the inclusion of the information element `<DiscoveryCommandLine>` as shown in the XML _.runsettings_ configuration snippet below.  
 
 `xml
