@@ -24,7 +24,7 @@ Enhancements:
 ### Version 1.0.5.0
 
 Bug fixes:  
-- Property 'CreateNoWindow' of 'ProcessStartInfo' is set to true, as as to avoid having command-prompt windows popping up when running tests in Visual Studio 2015.
+- Property 'CreateNoWindow' of 'ProcessStartInfo' is set to true, as to avoid having command-prompt windows popping up when running tests in Visual Studio 2015.
 - The test execution time is set to be at least 1 tick long (because when the test execution time is very low Boost UTF does not register it) so that a successfully executed test is properly listed in the adapter.
 
 Build changes:  
@@ -45,7 +45,7 @@ New features:
 - Added support for nested test suites. The user is able to deduce the nesting level via the naming of the testcase as presented in the test explorer.
 - Replaced and updated the user manual which was previously in a pdf format to one written in a GitHub flavoured markdown format.
 - The user can now specify an execution timeout.  If a test takes more than a configurable amount of time, the test is considered as failed.
-- Conditional Inclusions statements such as ```#if....#elif....#else....#endif```, ```#ifdef, #if defined, #ifndef, #if !defined``` are now supported with some limitations on the conditional complexity.
+- Conditional Inclusions statements such as `#if....#elif....#else....#endif`, `#ifdef, #if defined, #ifndef, #if !defined` are now supported with some limitations on the conditional complexity.
 - Filtering for multi-line comments and single line comments are now much more robust.
 - Created a __Boost External Test Runner__ so that users can execute Boost Unit test project compiled as a dynamic link library.
 - Added support to Microsoft Visual Studio 2015 RC.
@@ -55,13 +55,11 @@ New features:
 ---
 ### Version 0.9.4 (Beta 5)
 
-
 Bug fixes:  
 - Previous version has not been working with Visual Studio 2012. Issue is now fixed.
 
 ---
 ### Version 0.9.3 (Beta 4)
-
 
 Misc:  
 - In the output window of Visual Studio, the currently executed unit test is now shown.
@@ -69,13 +67,11 @@ Misc:
 ---
 ### Version 0.9.2 (Beta 3)
 
-
 Bug fixes:  
 - Known limitation from Version 0.9.1 (Beta 3) is fixed by catching the COMException "Application is Busy" and retrying several times. Only if all retries have failed, the COMException will be thrown. A sufficient number of retries shall avoid this issue.
 
 ---
 ### Version 0.9.1 (Beta 3)
-
 
 Bug fixes:  
 - When a test case cannot be executed at all (possibly due to incorrect usage or parsing problems), the add-in crashed and no other unit test could be executed any more. Now any occurrence of exception during of the execution of unit tests are handled and written to the output window of Visual Studio.
@@ -86,20 +82,17 @@ Known Limitation:
 ---
 ### Version 0.9 (Beta 3)
 
-
 Features:  
 - Support for Microsoft Visual Studio 2013 added.
 
 ---
 ### Version 0.8 (Beta 2)
 
-
 Features:  
-- Support for ```BOOST_FIXTURE_TEST_SUITE``` and ```BOOST_FIXTURE_TEST_CASE``` macros.
+- Support for `BOOST_FIXTURE_TEST_SUITE` and `BOOST_FIXTURE_TEST_CASE` macros.
 
 ---
 ### Version 0.7 (Beta 1)
-
 
 Features:  
 - now displaying unit tests when 64-bit is selected as platform.
@@ -107,31 +100,26 @@ Features:
 ---
 ### Version 0.6.3 (ALPHA 6)
 
-
 Bug Fixes:  
 - targetver.h, that has been removed from the project template in the previous version, has been added again.
 
 ---
 ### Version 0.6.2 (ALPHA 6)
 
-
 Bug Fixes:  
-- A mechanism that is supposed to ignore inactive code within the pattern ```/*... */``` did not work properly. Whenever using this pattern, not a single unit test has been discovered. This is now fixed.
+- A mechanism that is supposed to ignore inactive code within the pattern `/*... */` did not work properly. Whenever using this pattern, not a single unit test has been discovered. This is now fixed.
 - The XML output mechanism has been changed: instead of piping the test results to a file via standard output, the boost mechanism is used (--log_sink=, --report_sink=).
   It is now possible to use std::cout in unit tests without affecting the test results (e.g. by using special characters like &, …).
 
 ---
 ### Version 0.6.1 (ALPHA 6)
 
-
 Bug Fixes:  
 - XML output file will be overwritten when having more than one unit test project. This is now fixed by writing unique xml files for each project in the solution.
 - Final bug fix: for target names different from the project name unit tests have not been displayed in the test explorer so far.
 
-
 ---
 ### Version 0.5.4 (ALPHA 5)
-
 
 Features:  
 - Debug unit tests using the VS2012 Test Explorer Window.
@@ -148,9 +136,8 @@ Misc:
 ---
 ### Version 0.4 (ALPHA 4)
 
-
 Features:  
-- Support for the ```BOOST_AUTO_TEST_CASE_TEMPLATE``` macro.
+- Support for the `BOOST_AUTO_TEST_CASE_TEMPLATE` macro.
 
 Bug Fixes:  
 - When changing the output directory individually, the Boost Unit Test Adapter can now discover the unit test cases and does not throw an exception.
@@ -158,19 +145,17 @@ Bug Fixes:
 ---
 ### Version 0.3 (ALPHA 3)
 
-
 Bug Fixes:  
-- If a test case is commented out by ```/*…*/```, the adapter does now ignore this test case and does not display or execute it any-more. Also, an exception is not thrown any-more.
-- If a test case containing the macro ```BOOST_CHECK_THROW``` fails, an additional empty line has been displayed below the error reason. This it now fixed.
+- If a test case is commented out by `/*…*/`, the adapter does now ignore this test case and does not display or execute it any-more. Also, an exception is not thrown any-more.
+- If a test case containing the macro `BOOST_CHECK_THROW` fails, an additional empty line has been displayed below the error reason. This it now fixed.
 
 ---
 ### Version 0.2 (ALPHA 2)
 
-
 Bug Fixes:  
 - If a Boost Unit Test project is structured in a folder, the Boost Unit Test Adapter does now recognize the unit tests.
 - When "creating" memory leaks (accidentally, for instance) the Unit Test Adapter does not throw an exception.
-- In the test explorer, error message provided by BOOST is displayed when using the macro ```BOOST_CHECK_THROW()```.
+- In the test explorer, error message provided by BOOST is displayed when using the macro `BOOST_CHECK_THROW()`.
 - When installing the Boost Unit Test Adapter directly from Visual Studio (go to __Tools__ -> __Extensions and Updates__-> __Online__ and search for term __Boost__), the Unit test adapter gets installed without any error.
 
 ---

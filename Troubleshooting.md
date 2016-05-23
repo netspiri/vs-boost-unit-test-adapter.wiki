@@ -1,6 +1,6 @@
 # Troubleshooting
 
-##  Boost Unit Test Adapter not discovering tests
+## Boost Unit Test Adapter not discovering tests
 
 In case the Boost Unit Test Adapter is not discovering tests, it is suggested to check if the adapter is actually being called by Visual Studio so as to discover the tests.  This can be verified by checking for the presence of a particular log type in the section __Test__ of the __Output__ window.  The log that needs to be looked for, is the one similar to the snippet shown below, indicating that the Logger has been initialized.
 
@@ -10,13 +10,13 @@ If the presence of this log entry is not found, there could be an issue with the
 
 ![image](resources/images/test_adapter_registration.png)
 
-Upon issuing the command ```vstest.console.exe /ListDiscoverers /UseVsixExtensions:true``` the listing for Boost Test Adapter should appear as shown in the above snippet.  If no listing for the Boost Test Adapter appears  or any of the __Supported File Types__ (_dll_ or _exe_) is/are missing, the Boost Test Adapter will not be called by Visual Studio to discover tests.
+Upon issuing the command `vstest.console.exe /ListDiscoverers /UseVsixExtensions:true` the listing for Boost Test Adapter should appear as shown in the above snippet.  If no listing for the Boost Test Adapter appears  or any of the __Supported File Types__ (_dll_ or _exe_) is/are missing, the Boost Test Adapter will not be called by Visual Studio to discover tests.
 
 Test adapter registration may vary from one Visual Studio version to the other. It is recommended that the extension is installed and properly tested for correct installation on supported versions.
 
 In case of such a scenario, the user is requested to open an issue in the relevant sections on GitHub providing a dump of the console as shown in this guide, stating which is the Visual Studio version utilized and the Boost Unit Test Adapter version that can be obtained from the __Extensions and Updates__ form in the Visual Studio IDE.
 
-##  Memory leaks not failing tests (despite setting) and/or standard Output not available
+## Memory leaks not failing tests (despite setting) and/or standard Output not available
 
 In case a _.runsettings_ file is being used in which configuration in relation to the code coverage is present (similar to the one shown in the below snippet),
 

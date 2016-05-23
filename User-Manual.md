@@ -188,7 +188,7 @@ The test cases can be grouped by any of the four options given in the table belo
 | Project       | Groups test cases according to its project’s name. |
 | Traits/Suites | Groups test cases according to the suite and label it belongs to. |
 | Outcome       | Groups test cases by execution results: Failed Tests, Skipped Tests, and Passed Tests. |
-| Duration      | Groups test cases by execution time: Fast (\<100 ms), Medium (>100 ms), and Slow (>1sec). |
+| Duration      | Groups test cases by execution time: Fast (\<100 ms), Medium (>100 ms), and Slow (>1 sec). |
 | Class         | Unsupported by the Boost Unit Test Adapter. |
 
 - Grouping by Project:  
@@ -278,7 +278,7 @@ For further information about code coverage in Visual Studio, please refer to th
 
 ### Boost Unit Test Adapter Configuration
 
-The Boost Unit Test adapter can be configured via a [Visual Studio _.runsettings_ configuration file](https://msdn.microsoft.com/en-us/library/vstudio/jj635153.aspx). Selecting and using an appropriate test settings file containing a valid ```<BoostTest>``` section allows for running tests which cater for specific use-cases. The configuration file can be loaded via the Visual Studio menu option __Test__ -> __Test Settings__ -> __Select Test Settings File__ as shown in the below snippet. In general, omitting a configuration option implies that its default value is taken into consideration.
+The Boost Unit Test adapter can be configured via a [Visual Studio _.runsettings_ configuration file](https://msdn.microsoft.com/en-us/library/vstudio/jj635153.aspx). Selecting and using an appropriate test settings file containing a valid `<BoostTest>` section allows for running tests which cater for specific use-cases. The configuration file can be loaded via the Visual Studio menu option __Test__ -> __Test Settings__ -> __Select Test Settings File__ as shown in the below snippet. In general, omitting a configuration option implies that its default value is taken into consideration.
 
 ![image](resources/images/select_test_settings_file.png)
 
@@ -286,7 +286,7 @@ A [sample](resources/runsettings/sample.runsettings) settings file is available 
 
 #### Failing Tests in case Memory Leaks are Detected
 
-In case tests are required to fail in case memory leaks are detected, the configuration option ```<FailTestOnMemoryLeak>``` should be set to ```true``` (or ```1```). By default, this configuration option is set to ```false``` (or ```0```).
+In case tests are required to fail in case memory leaks are detected, the configuration option `<FailTestOnMemoryLeak>` should be set to `true` (or `1`). By default, this configuration option is set to `false` (or `0`).
 
 As soon as tests are executed, in case memory leaks are detected, the specific test with leaking memory is reported as failed as shown in the below snippet. If the user clicks on the Output link, the user can see the memory allocation number detail, the leak size and the leak contents.
 
@@ -294,7 +294,7 @@ As soon as tests are executed, in case memory leaks are detected, the specific t
 
 #### Specifying a Test Execution Timeout
 
-Limiting test execution time can be configured via the ```<ExecutionTimeoutMilliseconds>``` configuration option. The configuration value specifies the amount of time in milliseconds each test case is allowed to run. By default, this option is set to ```-1``` implying that tests are allowed to run indefinitely.
+Limiting test execution time can be configured via the `<ExecutionTimeoutMilliseconds>` configuration option. The configuration value specifies the amount of time in milliseconds each test case is allowed to run. By default, this option is set to `-1` implying that tests are allowed to run indefinitely.
 
 The below snippet shows a test scenario where a test execution lasted more than the configured 1000ms (i.e. 1 second)
 
@@ -302,59 +302,59 @@ The below snippet shows a test scenario where a test execution lasted more than 
 
 #### Disabling the Conditional Inclusions Filter
 
-Conditional inclusions directives such as ```#if```, ```#elif```, ```#else```, ```#ifdef``` and ```#if defined``` are by default taken into consideration when the Boost Unit Test Adapter is parsing the source code so as to determine what code segments are to be included or excluded.  In case the user for any reason, requires this type of functionality to be disabled, (such as when utilizing some of the un-suppported language caveats as mentioned in the [Limitations](#limitations) section), the conditional inclusions filter can be disabled by setting the  ```<ConditionalInclusionsFilteringEnabled>``` configuration option to ```false``` (or ```0```). By default, this configuration option is set to ```true``` (or ```1```).
+Conditional inclusions directives such as `#if`, `#elif`, `#else`, `#ifdef` and `#if defined` are by default taken into consideration when the Boost Unit Test Adapter is parsing the source code so as to determine what code segments are to be included or excluded.  In case the user for any reason, requires this type of functionality to be disabled, (such as when utilizing some of the un-suppported language caveats as mentioned in the [Limitations](#limitations) section), the conditional inclusions filter can be disabled by setting the  `<ConditionalInclusionsFilteringEnabled>` configuration option to `false` (or `0`). By default, this configuration option is set to `true` (or `1`).
 
-Test discovery for Boost Test exe modules parses the source files in the active solution in order to perform test discovery. In case of issues with test discovery, the conditional inclusions filter can be disabled via the ```<ConditionalInclusionsFilteringEnabled>``` option.
+Test discovery for Boost Test exe modules parses the source files in the active solution in order to perform test discovery. In case of issues with test discovery, the conditional inclusions filter can be disabled via the `<ConditionalInclusionsFilteringEnabled>` option.
 
 #### Modifying Boost Test Log Verbosity
 
-To modify the amount of log information displayed in the test adapter, the ```<LogLevel>``` configuration option needs to be explicitly set to one of the following values:
+To modify the amount of log information displayed in the test adapter, the `<LogLevel>` configuration option needs to be explicitly set to one of the following values:
 
-- ``All``
-- ``Success``
-- ``TestSuite``
-- ``Message``
-- ``Warning``
-- ``Error``
-- ``CppException``
-- ``SystemError``
-- ``FatalError``
-- ``Nothing``
+- `All`
+- `Success`
+- `TestSuite`
+- `Message`
+- `Warning`
+- `Error`
+- `CppException`
+- `SystemError`
+- `FatalError`
+- `Nothing`
 
-By default, this option is set to ```TestSuite```. Please refer to the _log_level_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information about log verbosity.
+By default, this option is set to `TestSuite`. Please refer to the _log_level_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information about log verbosity.
 
 #### Disable Catching of System Errors
 
-By default, the Boost UTF and the Boost unit test adapter catches system errors. To disable this behaviour, set the  ```<CatchSystemErrors>``` configuration option to ```false``` (or ```0```).
+By default, the Boost UTF and the Boost unit test adapter catches system errors. To disable this behaviour, set the `<CatchSystemErrors>` configuration option to `false` (or `0`).
 
 Please refer to the _catch_system_errors_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information.
 
 #### Enable Floating Point Exceptions
 
-The Boost UTF framework allows for trapping floating point exceptions. In order to enable this functionality through the Boost unit test adapter, set the  ```<DetectFloatingPointExceptions>``` configuration option to ```true``` (or ```1```).
+The Boost UTF framework allows for trapping floating point exceptions. In order to enable this functionality through the Boost unit test adapter, set the `<DetectFloatingPointExceptions>` configuration option to `true` (or `1`).
 
 Please refer to the _detect_fp_exceptions_ [Boost Runtime Configuration](http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html) for further information.
 
 #### Configure Test Batching Strategy
 
-By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the ```<TestBatchStrategy>``` configuration option. This can be set to either:
+By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the `<TestBatchStrategy>` configuration option. This can be set to either:
 * `Source` - When a test case is to be executed, all tests defined within the same test module (executable/dll) are executed.
 * `TestSuite` - When test cases are to be executed, all tests defined within the same test suite are executed in one process.
 * `TestCase` - Default behaviour. Test cases are executed in an individual process.
 
 #### Filtering Tests
 
-The Boost Test Adapter is notified once an exe or dll module is successfully compiled by Visual Studio in order to discover tests. To avoid searching all possible compiled modules (which is a common scenario when using solutions consisting of both tests and non-test modules), modules can be filtered via ```<Filters>```. Filters are regular-expression patterns applied on a compiled modules fully-qualified path (e.g. `C:\path\to\test.exe`) and can be used to determine whether a module is included or excluded.
+The Boost Test Adapter is notified once an exe or dll module is successfully compiled by Visual Studio in order to discover tests. To avoid searching all possible compiled modules (which is a common scenario when using solutions consisting of both tests and non-test modules), modules can be filtered via `<Filters>`. Filters are regular-expression patterns applied on a compiled modules fully-qualified path (e.g. `C:\path\to\test.exe`) and can be used to determine whether a module is included or excluded.
 
 For further information on how to configure filters, please refer to [sample _.runsettings_ configuration](Configuration#Boost-Unit-Test-Adapter-Sample-Configuration).
 
 #### Disable List Content Discovery
 
-By default, the Boost Unit Test Adapter will utilise the built-in `--list_content=DOT` listing mechanism (introduced in Boost Test 3, Boost 1.59) to discover tests. This discovery mechanism can be disabled to force the use of test discovery via source code parsing by setting the ```<UseListContent>``` configuration option to `false`.
+By default, the Boost Unit Test Adapter will utilise the built-in `--list_content=DOT` listing mechanism (introduced in Boost Test 3, Boost 1.59) to discover tests. This discovery mechanism can be disabled to force the use of test discovery via source code parsing by setting the `<UseListContent>` configuration option to `false`.
 
 #### Force List Content Discovery
 
-In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content` and benefit from improved discovery, set the ```<ForceListContent>``` configuration option to `true`.
+In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content` and benefit from improved discovery, set the `<ForceListContent>` configuration option to `true`.
 
 #### Utilization of an External Test Runner
 
@@ -366,40 +366,40 @@ The example configuration described in this section will make use of the sister 
 
 The discovery phase of the tests can be done/configured in 3 ways:
 
-* The easiest, and recommended option, is to utilise Boost Test's new `--list_content` feature. This discovery method is implicitly used if the `<DiscoveryCommandLine>` and `<DiscoveryFileMap>` configuration values are omitted i.e.:
+* The easiest, and recommended option, is to utilise Boost Test's new `--list_content` feature. This discovery method is implicitly used if the `<DiscoveryCommandLine>` or the `<DiscoveryFileMap>` configuration values are omitted i.e.:
 
-```xml
+`xml
 <ExternalTestRunner type=".dll">
 	<ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
 </ExternalTestRunner>
-```
+`
 
-* The second option is for the Boost Unit Test Adapter to issue a command to External Test Runner so as to initiate the discovery process.  This command is configured by the inclusion of the information element ```<DiscoveryCommandLine>``` as shown in the XML _.runsettings_ configuration snippet below.  
+* The second option is for the Boost Unit Test Adapter to issue a command to External Test Runner so as to initiate the discovery process.  This command is configured by the inclusion of the information element `<DiscoveryCommandLine>` as shown in the XML _.runsettings_ configuration snippet below.  
 
-```xml
+`xml
 <ExternalTestRunner type=".dll">
 	<DiscoveryCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" --list-debug "{out}"</DiscoveryCommandLine>
   <ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
 </ExternalTestRunner>
-```
-   Before initiating the discovery process, the Boost Unit Test Adapter will read the contents of the ```<DiscoveryCommandLine>``` information element and replace the sub-string __{source}__ with the full path of the project for which the discovery is required and replace the sub-string __{out}__ with the full file path where the Boost Unit Test Adapter would like to have the generated XML file generated at, containing the enumeration of the tests in the Boost Unit Test Framework format. An example of the command generated is shown here below.
-```
+`
+   Before initiating the discovery process, the Boost Unit Test Adapter will read the contents of the `<DiscoveryCommandLine>` information element and replace the sub-string __{source}__ with the full path of the project for which the discovery is required and replace the sub-string __{out}__ with the full file path where the Boost Unit Test Adapter would like to have the generated XML file generated at, containing the enumeration of the tests in the Boost Unit Test Framework format. An example of the command generated is shown here below.
+`
 C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" –-list-debug "D:\dev\svn\SampleBoostProject\Debug\TestProject.detailed.xml"
-```
+`
 The Boost Unit Test Framework will then execute the command and upon completion it will read the generated XML file.
 
 A [sample _.runsettings_ configuration file](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType1.runsettings) configured for this type of test discovery methodology is provided at the [GitHub Wiki repository](https://github.com/etas/vs-boost-unit-test-adapter.wiki.git).
 
 * Alternatively, a user can configure the discovery phase of the tests so that the listing of the tests is read via a static file as shown by the XML _.runsettings_ configuration below.  
 
-```xml
+`xml
 <ExternalTestRunner type=".dll">
 	<DiscoveryFileMap>
 		<File source="TestProject.dll">D:\dev\svn\SampleBoostProject\TestProject.TestCaseListing.xml</File>
 	</DiscoveryFileMap>
     <ExecutionCommandLine>C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}</ExecutionCommandLine>
  </ExternalTestRunner>
-```
+`
   This type of test case listing is useful in case a user wants to manipulate what tests gets listed in Test Explorer manually.
 
   A [sample _.runsettings_ configuration file](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType2.runsettings) utilizing this type of test discovery methodology is provided at the [GitHub Wiki repository](https://github.com/etas/vs-boost-unit-test-adapter.wiki.git).
@@ -408,10 +408,10 @@ A [sample _.runsettings_ configuration file](resources/runsettings/sample-WithEx
 
 ##### Tests Execution Configuration
 
-The configuration of the execution phase is performed via the information element ```<ExecutionCommandLine>``` as shown in the _.runsettings_ XML configuration snippets shown above in the two discovery configuration options section.  Similar to the discovery phase the Boost Unit Test Adapter will replace the sub-string __{source}__ with the full path and name of the project and __{boost-args}__ with the boost arguments so as to run the test.  An example of the command generated is
-```
+The configuration of the execution phase is performed via the information element `<ExecutionCommandLine>` as shown in the _.runsettings_ XML configuration snippets shown above in the two discovery configuration options section.  Similar to the discovery phase the Boost Unit Test Adapter will replace the sub-string __{source}__ with the full path and name of the project and __{boost-args}__ with the boost arguments so as to run the test.  An example of the command generated is
+`
 C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--run_test=SpecialCharactersInIdentifier" "--log_format=xml" "--log_level=test_suite" "--log_sink=SpecialCharacters.exe.test.log.xml" "--report_format=xml" "--report_level=detailed" "--report_sink=SpecialCharacters.exe.test.report.xml" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
-```
+`
 The Boost Unit Test Adapter will issue the generated command and upon the process completion it will read the generated tests results in XML format (in format that is typically generated by Boost Unit Test Framework XML format) along with the standard output and standard error stream output and then display the test results accordingly in the Test Explorer window.
 
 ## Limitations
@@ -426,10 +426,10 @@ The Boost Unit Test Adapter will issue the generated command and upon the proces
  - [`BOOST_AUTO_TEST_CASE_TEMPLATE`](http://www.boost.org/doc/libs/1_44_0/libs/test/doc/html/utf/user-guide/test-organization/auto-test-case-template.html)
 
  The in-built parser has not been written to support all the language caveats possible and so a number of limitations exist (and hence are areas of possible future work). The known limitations (but actually not limited to) with this regard are:  
-  1.  ```#include``` directives are ignored.  This means that if for example ```#defines``` are defined, undefined or redefined within the _included_ files, these will be ignored. This also means if these defines (defined within the _included_ files) are utilized for any conditional inclusions or exclusions within the source code being parsed for the Boost Unit Test macros, the test might be included or excluded erroneously.
+  1.  `#include` directives are ignored.  This means that if for example `#defines` are defined, undefined or redefined within the _included_ files, these will be ignored. This also means if these defines (defined within the _included_ files) are utilized for any conditional inclusions or exclusions within the source code being parsed for the Boost Unit Test macros, the test might be included or excluded erroneously.
   2. The __Stringizing__ (_#_), the __Charzing__ and __Token-pasting__ (_##_) operators are not supported.
-  3. Evaluation of __Multi-line defines__ such as in the case shown in the below code is not supported, but any symbol used in the defines (the token _VERSION_ in the below case) can be used on  ```#ifdef``` or ```#ifndef``` conditional in any subsequent code after the end of the Multi-line define.
-```c++
+  3. Evaluation of __Multi-line defines__ such as in the case shown in the below code is not supported, but any symbol used in the defines (the token _VERSION_ in the below case) can be used on  `#ifdef` or `#ifndef` conditional in any subsequent code after the end of the Multi-line define.
+`c++
 1:   #define VERSION 5 	
 2:
 3: 	 #define TWICE(VERSION) \
@@ -440,25 +440,25 @@ The Boost Unit Test Adapter will issue the generated command and upon the proces
 8:   #else
 9:     ...
 10:  #endif
-```
+`
   4. Defining a pre-processing symbol for a specific source file as explained on [https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx](https://msdn.microsoft.com/en-us/library/hhzbb5c8.aspx) is not supported.  
-  5. The support for compiler predefined symbols as per [https://msdn.microsoft.com/en-us/library/b0084kay.aspx](https://msdn.microsoft.com/en-us/library/b0084kay.aspx) is limited. The only macros that are supported are ```__DATE__```,  ```__FILE__```, ```__LINE__```, ```__TIME__```, ```__TIMESTAMP__```, ```__COUNTER__```, ```__cplusplus```,  ```__FUNCDNAME__```, ```__FUNCSIG__```, ```__FUNCTION__```, ```_INTEGRAL_MAX_BITS```, ```_MSC_BUILD```, ```_MSC_FULL_VER```, ```_MSC_VER```, ```_WIN32R``` and can be utilized _only_ within the context of a ```#ifdef``` or a ```#ifndef``` conditional inclusions and _not_ for any text substitution.  This means that constructs like the below code snippet
-```c++
+  5. The support for compiler predefined symbols as per [https://msdn.microsoft.com/en-us/library/b0084kay.aspx](https://msdn.microsoft.com/en-us/library/b0084kay.aspx) is limited. The only macros that are supported are `__DATE__`,  `__FILE__`, `__LINE__`, `__TIME__`, `__TIMESTAMP__`, `__COUNTER__`, `__cplusplus`,  `__FUNCDNAME__`, `__FUNCSIG__`, `__FUNCTION__`, `_INTEGRAL_MAX_BITS`, `_MSC_BUILD`, `_MSC_FULL_VER`, `_MSC_VER`, `_WIN32R` and can be utilized _only_ within the context of a `#ifdef` or a `#ifndef` conditional inclusions and _not_ for any text substitution.  This means that constructs like the below code snippet
+`c++
 1: #ifdef _MSC_VER
 2:   .....
 3: #endif
-```  
+`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;are supported but constructs like the below code snippet
-```c++
+`c++
 1: #if _MSC_VER > 1000
 2:   .....
 3: #endif
-```  
+`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;are not supported.  
-  6. Unable to evaluate macros such as ```$(OS)``` ( that evaluates to ```Windows_NT``` ) in the [Preprocessor definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property and/or in the [Undefine Preprocessor Definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property. Hence tests should not be written in a fashion that their inclusion or exclusion depends on such definitions.
+  6. Unable to evaluate macros such as `$(OS)` ( that evaluates to `Windows_NT` ) in the [Preprocessor definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property and/or in the [Undefine Preprocessor Definitions](resources/images/unsupported_preprocessor_evaluated_macros.png) property. Hence tests should not be written in a fashion that their inclusion or exclusion depends on such definitions.
   7. Running tests via the [VSTest.console](https://msdn.microsoft.com/en-us/library/jj155800.aspx) is not supported via source code discovery.
   8. Test suites and/or test cases which are manually registered cannot be discovered via source code discovery.  
-  9. ```BOOST_AUTO_TEST_CASE_TEMPLATE``` type lists containing a type which contains a space (e.g. ```unsigned int```) are not supported due to a limitation in the Boost Unit Test Framework in the handling of spaces when specifying the ``--run_test`` option via the command line.
+  9. `BOOST_AUTO_TEST_CASE_TEMPLATE` type lists containing a type which contains a space (e.g. `unsigned int`) are not supported due to a limitation in the Boost Unit Test Framework in the handling of spaces when specifying the `--run_test` option via the command line.
 
 ## License
 

@@ -57,4 +57,4 @@ When a user decides to execute the tests, a separate `vstest.executionengine` pr
 | NUnit Test Adapter      | https://github.com/nunit/nunit3-vs-adapter  |
 | GoogleTest Test Adapter | https://github.com/markusl/GoogleTestRunner |
 | Anatomy of Chutzpah     | http://matthewmanela.com/blog/anatomy-of-the-chutzpah-test-adapter-for-vs-2012-rc/ |
-| Authoring a New Visual Studio Adapter | http://blogs.msdn.com/b/bhuvaneshwari/archive/2012/03/13/authoring-a-new-visual-studio-test-adapter.aspx
+| Authoring a New Visual Studio Adapter | http://blogs.msdn.com/b/bhuvaneshwari/archive/2012/03/13/authoring-a-new-visual-studio-test-adapter.aspx |
