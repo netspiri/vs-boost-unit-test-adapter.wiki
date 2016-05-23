@@ -93,6 +93,10 @@ In case a _.runsettings_ file is being used in which configuration in relation t
 ```
 Visual studio will request the Boost Unit Test adapter to run the tests in code coverage mode, irrespective whether the user requested the code coverage analysis or not.  This behaviour will occur even if the specific Visual Studio version being utilized does not have support for code coverage analysis (the feature is only available in Visual Studio Ultimate or in Visual Studio Premium).  This will have the effect as documented in section [Analyzing code coverage for boost tests](User-Manual#analyzing-code-coverage-for-boost-tests) of the readme, where the standard output, the standard error and the memory leak information will not be made available. The suggested workaround is to make use of a different _.runsettings_ configuration file, not containing a code coverage configuration section, whilst execution code not for coverage analysis purposes.
 
-## Filing Issues
+## Test module crashes right after compilation
+
+Once the module is successfully compiled, Visual Studio will send us the module for test inspection. In the case of `--list_content` discovery, we will try to execute the module to identify tests. If the program fails to start correctly, a crash report window may appear based on your defined program. This window will remain active until the user interact with it or it will automatically close based on the configured `<DiscoveryTimeoutMilliseconds>`. This issue is common if something fails on program startup - in the case of Boost Test, this might be common if static/global variables trigger exceptions on construction (e.g. calling `abort()`, explicitly `throw`ing exceptions).
+
+## Filing issues
 
 If you identify any issue with the Boost Unit Test Adapter, feel free to open a new issue. Ideally, the Boost library version number and the Boost Unit Test Adapter version number are listed in the issue report so that it makes it easier to reproduce the issue.
