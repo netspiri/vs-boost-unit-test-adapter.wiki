@@ -257,7 +257,7 @@ The unit test cases can be debugged using the __Test Explorer__ Window in the fo
 4. If all the test cases in the solution need to be debugged, go to: __Test__ -> __Debug__ -> __All Tests__. All the test cases can be debugged and the result would be displayed in the __Test Explorer__ Window.  
 
 ### Analyzing Code Coverage for Boost Tests
-
+**[Available for MS Visual Studio 2012 Enterprise and onwards,  MS Visual Studio 2013 Premium and onwards and MS Visual Studio 2015 Enterprise]**  
 Code coverage can be analyzed via the Boost unit tests discovered through the test adapter. By navigating to the __Test__ -> __Analyze Code Coverage__ -> __All Tests__ menu option from the Visual Studio menu bar, all discovered unit tests are executed and the debugger will analyze the amount of code covered by the executed tests.
 
 ![image](resources/images/analyze_code_coverage_for_selected_tests.png)  
@@ -286,7 +286,7 @@ A [sample](resources/runsettings/sample.runsettings) settings file is available 
 
 #### Failing Tests in case Memory Leaks are Detected
 
-In case tests are required to fail in case memory leaks are detected, the configuration option `<FailTestOnMemoryLeak>` should be set to `true` (or `1`). By default, this configuration option is set to `false` (or `0`).
+If tests are required to fail in case memory leaks are detected, the configuration option `<FailTestOnMemoryLeak>` should be set to `true` (or `1`). By default, this configuration option is set to `false` (or `0`).
 
 As soon as tests are executed, in case memory leaks are detected, the specific test with leaking memory is reported as failed as shown in the below snippet. If the user clicks on the Output link, the user can see the memory allocation number detail, the leak size and the leak contents.
 
