@@ -97,6 +97,14 @@ Visual studio will request the Boost Unit Test adapter to run the tests in code 
 
 Once the module is successfully compiled, Visual Studio will send us the module for test inspection. In the case of `--list_content` discovery, we will try to execute the module to identify tests. If the program fails to start correctly, a crash report window may appear based on your defined program. This window will remain active until the user interact with it or it will automatically close based on the configured `<DiscoveryTimeoutMilliseconds>`. This issue is common if something fails on program startup - in the case of Boost Test, this might be common if static/global variables trigger exceptions on construction (e.g. calling `abort()`, explicitly `throw`ing exceptions).
 
+## Unable to Navigate Test Cases from Test Explorer
+
+Inside the Test Explorer window, double clicking on the tests or using the F12 key should allow you to navigate the tests. In some cases doing so may result in the message 'Cannot open the following file xxx.cpp' in the Visual Studio status bar. This issue is caused by relative paths. To fix it, the __Use Full Paths__ setting under __C++__ -> __Advanced__ in the project's __Property Page__ must be set to `Yes (/FC)`, as shown in the snippet below.
+
+![image](resources/images/use_full_paths.png)
+
+This issue occurs since Boost Test makes use of the `__FILE__` macro whose value depends on the `/FC` compilation switch (implicitly defined when using debug options e.g. `/ZI`). Using `/FC` will force the `__FILE__` macro to expand to a fully qualified path, thus allowing the test explorer to correctly navigate to the test case.
+
 ## Filing issues
 
 If you identify any issue with the Boost Unit Test Adapter, feel free to open a new issue. Ideally, the Boost library version number and the Boost Unit Test Adapter version number are listed in the issue report so that it makes it easier to reproduce the issue.
