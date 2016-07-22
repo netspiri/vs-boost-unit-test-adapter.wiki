@@ -6,7 +6,7 @@ The Boost Unit Unit Test Adapter project is currently being built using [AppVeyo
 
 The AppVeyor build procedure is defined in [appveyor.yml](https://github.com/etas/vs-boost-unit-test-adapter/blob/master/appveyor.yml), available within the [main repository](http://www.github.com/etas/vs-boost-unit-test-adapter). The YAML file should define all the necessary configuration parameters for setting up the build machine, build the project, run the tests and produce the VSIX installer.
 
-As described in the [Building](Building) article, the Boost Unit Test Adapter project requires Visual Studio versions 2012 (Update 3), 2013 and 2015 for proper VSIX generation. AppVeyor's build machine Windows Server 2012 RC [image](http://www.appveyor.com/docs/installed-software) contains the necessary development environment and should be able to build the project straight out of the proverbial box.
+As described in the [Building](Building) article, the Boost Unit Test Adapter project requires Visual Studio 2015 for proper VSIX generation. AppVeyor's build machine Windows Server 2012 RC [image](http://www.appveyor.com/docs/installed-software) contains the necessary development environment and should be able to build the project straight out of the proverbial box.
 
 Prior to building the project (i.e. `before_build`), the revision component of the version defined VSIX manifest file is updated and all [NuGet](https://www.nuget.org/) packages are downloaded. VSIX version update are done using [madskristensen](https://github.com/madskristensen) [ExtensionScripts](https://github.com/madskristensen/ExtensionScripts).
 
