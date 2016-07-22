@@ -6,9 +6,9 @@ In case the Boost Unit Test Adapter is not discovering tests, it is suggested to
 
 ![image](resources/images/logger_initialized.png)
 
-If the presence of this log entry is not found, there could be an issue with the adapter registration in Visual Studio.  The registered adapters can be listed via the __Developer Command Prompt__ for the specific Visual Studio version being utilized.  For instance, for Visual Studio 2012, __Developer Command Prompt for VS2012__ needs to be utilized as shown below.
+If the presence of this log entry is not found, there could be an issue with the adapter registration in Visual Studio.  The registered adapters can be listed via the __Developer Command Prompt__ for the specific Visual Studio version being utilized.  For instance, for Visual Studio 2015, __Developer Command Prompt for VS2015__ needs to be utilized as shown below.
 
-![image](resources/images/test_adapter_registration.png)
+![image](resources/images/test_adapter_registration_vs2015.png)
 
 Upon issuing the command `vstest.console.exe /ListDiscoverers /UseVsixExtensions:true` the listing for Boost Test Adapter should appear as shown in the above snippet.  If no listing for the Boost Test Adapter appears  or any of the __Supported File Types__ (_dll_ or _exe_) is/are missing, the Boost Test Adapter will not be called by Visual Studio to discover tests.
 
