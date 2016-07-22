@@ -42,12 +42,6 @@ In order to keep the settings file as simple to read and use, external test runn
         <FailTestOnMemoryLeak>true</FailTestOnMemoryLeak>
 
         <!--
-        ConditionalInclusionsFilteringEnabled - Set to 'false'|'0' to disable source code filtering for #if based conditions.
-        Default: 'true'|'1'
-        -->
-        <ConditionalInclusionsFilteringEnabled>false</ConditionalInclusionsFilteringEnabled>
-
-        <!--
         LogLevel - Specify Boost Test log verbosity.
         Possible values: 'All', 'Success', 'TestSuite', 'Message', 'Warning', 'Error', 'CppException', 'SystemError', 'FatalError', 'Nothing'
         Default: 'TestSuite'
@@ -57,14 +51,14 @@ In order to keep the settings file as simple to read and use, external test runn
 
         <!--
         CatchSystemErrors - Set to 'true'|'1' to enable Boost Test's catch_system_errors.
-				Default: 'true'|'1'
+        Default: 'true'|'1'
         Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html
         -->
         <CatchSystemErrors>true</CatchSystemErrors>
 
         <!--
         DetectFloatingPointExceptions - Set to 'true'|'1' to enable Boost Test's detect_fp_exceptions.
-				Default: 'false'|'0'
+        Default: 'false'|'0'
         Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/detect_fp_exceptions.html
         -->
         <DetectFloatingPointExceptions>true</DetectFloatingPointExceptions>
@@ -82,11 +76,11 @@ In order to keep the settings file as simple to read and use, external test runn
         <TestBatchStrategy>TestSuite</TestBatchStrategy>
 
         <!--
-        UseListContent - Set to 'true'|'1' to allow the use of '--list_content=DOT' for test discovery. This is only executed if the test module is deemed safe to call (i.e. contains the list_content debug symbol).
-        Default: 'true'|'1'
-        Reference: http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html
+        RunDisabledTests - Set to 'true'|'1' to force explicitly disabled tests to be run with any
+        other enabled tests if "Run all..." is pressed. By default, only enabled tests are run.
+        Default: 'false'|'0'
         -->
-        <UseListContent>true</UseListContent>
+        <RunDisabledTests>true</RunDisabledTests>
 
         <!--
         ForceListContent - Forces the use of '--list_content=DOT' even if the test module is not recognized as a safe module.
@@ -133,7 +127,5 @@ In order to keep the settings file as simple to read and use, external test runn
 
 ### Additional Sample Configuration Files
 - [Sample](resources/runsettings/sample.runsettings)
-- [External Test Runner - External Discovery Process](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType1.runsettings)
-- [External Test Runner - Embedded Test List](resources/runsettings/sample-WithExternalTestRunnerDiscoveryType2.runsettings)
-- [External Test Runner - List Content List](resources/runsettings/sample-ExternalTestRunner.ListContent.runsettings)
+- [External Test Runner](resources/runsettings/sample-boost-external-test-runner.runsettings)
 - [Test Filters](resources/runsettings/sample-TestFilters.runsettings)
