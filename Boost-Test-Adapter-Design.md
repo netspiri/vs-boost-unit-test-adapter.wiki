@@ -10,11 +10,7 @@ Once an `exe` or `dll` is successfully compiled and [filtered by path](User-Manu
 
 An appropriate discovery strategy is first identified for a given set of modules and later, these strategies are applied.
 
-Currently, there are 3 main approaches to discovery (hereby referred simply as discoverers) defined.
-
-### _Source Code_ Discoverer
-
-The original discoverer which identifies Boost Test cases from the module's source code. The discoverer (tries to) attaches to the current Visual Studio running instance and locates all projects which generate the modules specified as input. If a project is successfully mapped to module, the project is later flagged for inspection. Once all projects are identified, each project's sources are parsed in an attempt to locate automatically registered Boost test cases.
+Currently, there are 2 main approaches to discovery (hereby referred simply as discoverers) defined.
 
 ### _List Content_ Discoverer
 
@@ -22,9 +18,9 @@ Boost Test 3 test runner allows test cases to be [listed](http://www.boost.org/d
 
 ### _External_ Discoverer
 
-Via [test adapter configuration](User-Manual#boost-unit-test-adapter-configuration), users can specify an external Boost Test runner which should be responsible of listing and executing tests. If an external discoverer is configured, this takes precedence over the '_internal_' ones. External test runners should explicitly list their test content in a pre-determined format either generated via an external process, embedded within the test adapter configuration or else fall-back to the list content discovery mechanism.
+Via [test adapter configuration](User-Manual#boost-unit-test-adapter-configuration), users can specify an external Boost Test runner which should be responsible of listing and executing tests. If an external discoverer is configured, this takes precedence over the '_internal_' ones. External test runners also make use of the list content discovery mechanism.
 
-Any and all discovered tests by any of the mentioned approach are then identified to the Visual Studio APIs. Test suite information and label information is also provided to Visual Studio so that it is possible to categorize test cases via said traits.
+Any and all discovered tests by any of the mentioned approach are then identified to the Visual Studio APIs. Test suite information, label information and enabled status are also provided to Visual Studio so that it is possible to categorize test cases via said traits.
 
 ## Test Execution
 
