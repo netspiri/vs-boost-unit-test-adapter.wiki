@@ -8,7 +8,6 @@
         <TimeoutMilliseconds>600000</TimeoutMilliseconds>
         <!-- Both 'true' and '1' are allowable values -->
         <FailTestOnMemoryLeak>true</FailTestOnMemoryLeak>
-				<ConditionalInclusionsFilteringEnabled>true</ConditionalInclusionsFilteringEnabled>
         <LogLevel>TestSuite</LogLevel>
 	</BoostTest>
 
