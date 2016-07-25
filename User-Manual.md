@@ -34,7 +34,7 @@
       + [Enable Floating Point Exceptions](#enable-floating-point-exceptions)
       + [Configure Test Batching Strategy](#configure-test-batching-strategy)
       + [Filtering Tests](#filtering-tests)
-      + [Force Run Explicitly Disabled Tests](#Force-Run-Explicitly-Disabled-Tests)
+      + [Force Run Explicitly Disabled Tests](#force-run-explicitly-disabled-tests)
       + [Force List Content Discovery](#force-list-content-discovery)
       + [Utilization of an External Test Runner](#utilization-of-an-external-test-runner)
           + [Tests discovery configuration](#tests-discovery-configuration)
@@ -171,7 +171,7 @@ When the __Run All__ button is clicked, all __enabled__ test cases are executed 
 
 The execution of the tests can be monitored by selecting __Tests__ in the drop down menu available in the __Output window__.
 
-Note that pressing __Run All__ will not execute tests which are explicitly disabled using Boost Test's _utf::disabled()_ and <i>utf::disabled_if</i> decoratos, unless `<RunDisabledTests>` is set to `true` in the _.runsettings_ file used. For more details, see [Force Run Explicitly Disabled Tests](#Force-Run-Explicitly-Disabled-Tests).
+Note that pressing __Run All__ will not execute tests which are explicitly disabled using Boost Test's `utf::disabled()` and `utf::enabled_if_` decorators. For more details, see [Force Run Explicitly Disabled Tests](#force-run-explicitly-disabled-tests).
 
 ### Run Selected Test Cases  
 
@@ -237,7 +237,7 @@ After a unit test has been executed, single-click the test case to view the summ
 
 ### Find the Error Location in Source
 
-For tests which fail, apart from the __Output__ hyperlink, a  __StackTrace__ hyperlink is also shown. Clicking on this hyperlink will focus the source code window on the file and line which caused the test to fail.
+For tests which fail, apart from the __Output__ hyperlink, a  __StackTrace__ hyperlink is also shown. Clicking on this hyperlink will focus the source code window on the file and line number of the __first__ error which caused the test to fail.
 
  ![image](resources/images/unit_test_error_location.png)  
 
@@ -354,7 +354,7 @@ By default, tests which are explicitly disabled using the Boost decorators _utf:
 
 #### Force List Content Discovery
 
-In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content` and benefit from improved discovery, set the `<ForceListContent>` configuration option to `true`.
+In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content = DOT` and benefit from improved discovery, set the `<ForceListContent>` configuration option to `true`.
 
 #### Utilization of an External Test Runner
 
@@ -364,7 +364,13 @@ The example configuration described in this section will make use of the sister 
 
 ##### Tests Discovery Configuration
 
-The discovery phase of the tests utilises Boost Test's new `--list_content` feature. If an [external test runner](https://github.com/boostorg/test/tree/develop/tools/console_test_runner) is used, the discovery process will still utilise the `--list_content` feature. However, all the work will be handled by the external test runner. For further details, please refer to the [sample configuration](resources/runsettings/sample-boost-external-test-runner.runsettings).
+If an [external test runner](https://github.com/boostorg/test/tree/develop/tools/console_test_runner) is used, the discovery process will still utilise the `--list_content = DOT` feature, however, all the work will be handled by the external test runner. For further details, please refer to the [sample configuration](resources/runsettings/sample-boost-external-test-runner.runsettings).
+
+The command generated is similar to the following, where  the sub-string __{source}__ is replaced with the full path and name of the project and __{boost-args}__ with the boost arguments required for `--list_content = DOT.`
+
+`
+C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--list_content=DOT" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
+`
 
 ##### Tests Execution Configuration
 
@@ -382,7 +388,7 @@ The configuration of the execution phase is performed via the information elemen
 C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--run_test=SpecialCharactersInIdentifier" "--log_format=xml" "--log_level=test_suite" "--log_sink=SpecialCharacters.exe.test.log.xml" "--report_format=xml" "--report_level=detailed" "--report_sink=SpecialCharacters.exe.test.report.xml" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
 `
 
-The Boost Unit Test Adapter will issue the generated command and upon the process completion it will read the generated tests results in XML format (in format that is typically generated by Boost Unit Test Framework XML format) along with the standard output and standard error stream output and then display the test results accordingly in the Test Explorer window.
+The Boost Unit Test Adapter will issue the generated command and, upon process completion, it will read the generated tests results in XML format (in format that is typically generated by Boost Unit Test Framework XML format) along with the standard output and standard error stream output and then display the test results accordingly in the Test Explorer window.
 
 ## Limitations
 
