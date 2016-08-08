@@ -12,16 +12,16 @@ In order to keep the settings file as simple to read and use, external test runn
 <?xml version="1.0" encoding="utf-8"?>
 <RunSettings>
 
-	<!-- General RunSettings Settings Section -->
-	<!-- Reference: https://msdn.microsoft.com/en-us/library/jj635153.aspx -->
+    <!-- General RunSettings Settings Section -->
+    <!-- Reference: https://msdn.microsoft.com/en-us/library/jj635153.aspx -->
 
-	<!-- Parallel Test Execution -->
-	<!-- Reference: http://blog.drorhelper.com/2015/12/vs2015-update-1-brings-back-parallel.html -->
+    <!-- Parallel Test Execution -->
+    <!-- Reference: http://blog.drorhelper.com/2015/12/vs2015-update-1-brings-back-parallel.html -->
 
-	<!-- Adapter Specific Settings Section -->
+    <!-- Adapter Specific Settings Section -->
 
-	<!-- Boost Test Adapter Specific Settings Section -->
-	<BoostTest>
+    <!-- Boost Test Adapter Specific Settings Section -->
+    <BoostTest>
 
         <!--
         ExecutionTimeoutMilliseconds - Specifies the duration in milliseconds test process are allowed to execute until forcibly terminated. Use '-1' to allow tests to execute indefinitely.
@@ -84,7 +84,7 @@ In order to keep the settings file as simple to read and use, external test runn
 
         <!--
         ForceListContent - Forces the use of '--list_content=DOT' even if the test module is not recognized as a safe module.
-				Default: 'false'|'0'
+        Default: 'false'|'0'
         -->
         <ForceListContent>false</ForceListContent>
 
@@ -110,17 +110,17 @@ In order to keep the settings file as simple to read and use, external test runn
         Default: All test modules are taken into consideration.
         -->
         <Filters>
-        	<Include>
-        		<!-- Include all executables located under 'tests' subdirectories -->
-        		<Pattern>tests\\[^\\]+?.exe$</Pattern>
-        	</Include>
-        	<Exclude>
-        		<!-- Exclude all DLL shared libraries -->
-        		<Pattern>.dll$</Pattern>
-        	</Exclude>
+            <Include>
+                <!-- Include all executables located under 'tests' subdirectories -->
+                <Pattern>tests\\[^\\]+?.exe$</Pattern>
+            </Include>
+            <Exclude>
+                <!-- Exclude all DLL shared libraries -->
+                <Pattern>.dll$</Pattern>
+            </Exclude>
         </Filters>
 
-	</BoostTest>
+    </BoostTest>
 
 </RunSettings>
 ```
