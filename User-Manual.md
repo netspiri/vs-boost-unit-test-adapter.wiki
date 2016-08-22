@@ -239,7 +239,7 @@ After a unit test has been executed, single-click the test case to view the summ
 
 For tests which fail, apart from the __Output__ hyperlink, a  __StackTrace__ hyperlink is also shown. Clicking on this hyperlink will focus the source code window on the file and line number of the __first__ error which caused the test to fail.
 
- ![image](resources/images/unit_test_error_location.png)  
+ ![image](resources/images/unit_test_error_location.PNG)  
 
 ### Add and Run a Playlist  
 
