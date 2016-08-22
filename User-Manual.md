@@ -89,7 +89,7 @@ In order to set these environment variables:
 5. Give __BOOST_INC__ as variable name and boost install directory as variable value. Eg: __D:\boost_dir__
 6. Create one more variable with __BOOST_LIB__ as variable name and boost library directory as variable value. Eg: __D:\boost_dir\lib__
 
-In case multiple Boost library versions are utilized, when naming the environment variables it is suggested to include the library version as part of the environment variable name. The same concept should also be applied with the processor architecture type the library is targeted for. Some examples are the following __BOOST_1610_INC__, __BOOST_1610_LIB__, __BOOST_1610_INC_X64__, __BOOST_1610_LIB_X64__, __BOOST_1490_INC__,  __BOOST_1490_LIB__, __BOOST_1490_INC_X64__, __BOOST_1490_LIB_X64__
+In case multiple Boost library versions are utilized, when naming the environment variables it is suggested to include the library version as part of the environment variable name. The same concept should also be applied with the processor architecture type the library is targeted for. Some examples are the following __BOOST_1610_INC__, __BOOST_1610_LIB__, __BOOST_1610_INC_X64__, __BOOST_1610_LIB_X64__
 
 ### Uninstallation
 
