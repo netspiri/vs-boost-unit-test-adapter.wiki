@@ -59,7 +59,8 @@ Refer to [http://www.boost.org/](http://www.boost.org/) for detailed information
 ### Pre-Requisites
 
 In order to use the Boost Unit Test Adapter, the following components must be available:  
-- [Boost Libraries](http://www.boost.org/users/download/)
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.60 and greater
 - [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
   + Visual Studio 2015 (Community, Professional, Enterprise).
 

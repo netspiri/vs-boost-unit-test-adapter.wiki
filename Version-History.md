@@ -23,6 +23,14 @@ Enhancements:
 Breaking changes:
 - Boost Test adapter now takes into consideration the _Working Directory_ as specified in the _Debugging_ section of the project properties.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+  + Visual Studio 2015 (Community, Professional, Enterprise).
+
 ---
 ### Version 1.0.6
 
@@ -45,6 +53,14 @@ Contributions/Special Thanks:
 - @sergegers - Fix report and log `XML` format request for Boost 1.60, Allow `BOOST_TEST_` declarations to span over multiple lines.  
 - @teajay-fr - Harden external test runner discovery.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+  + Visual Studio 2015 (Community, Professional, Enterprise).
+
 ---
 ### Version 1.0.5.0
 
@@ -57,6 +73,14 @@ Build changes:
 
 Contributions/Special Thanks:
 - @mwu-tow - The packages directory has been removed from source control and put under the control of NuGet.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+  + Visual Studio 2015 (Community, Professional, Enterprise).
 
 ---
 ### Version 1.0.4.0
@@ -80,11 +104,26 @@ New features:
 - Added support that in case a source file is [excluded from build](resources/images/excluded_from_build.png) the source file is not parsed for any Boost Unit Tests.
 - Header files are now also parsed for Boost Unit Tests.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+  + Visual Studio 2015 (Community, Professional, Enterprise).
+
 ---
 ### Version 0.9.4 (Beta 5)
 
 Bug fixes:  
 - Previous version has not been working with Visual Studio 2012. Issue is now fixed.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.9.3 (Beta 4)
@@ -92,11 +131,25 @@ Bug fixes:
 Misc:  
 - In the output window of Visual Studio, the currently executed unit test is now shown.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.9.2 (Beta 3)
 
 Bug fixes:  
 - Known limitation from Version 0.9.1 (Beta 3) is fixed by catching the COMException "Application is Busy" and retrying several times. Only if all retries have failed, the COMException will be thrown. A sufficient number of retries shall avoid this issue.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.9.1 (Beta 3)
@@ -107,11 +160,25 @@ Bug fixes:
 Known Limitation:  
 - In case unit tests are not shown in the text explorer of Visual Studio, rebuild the solution/project.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.9 (Beta 3)
 
 Features:  
 - Support for Microsoft Visual Studio 2013 added.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+  + Visual Studio 2013 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.8 (Beta 2)
@@ -119,17 +186,35 @@ Features:
 Features:  
 - Support for `BOOST_FIXTURE_TEST_SUITE` and `BOOST_FIXTURE_TEST_CASE` macros.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.7 (Beta 1)
 
 Features:  
 - now displaying unit tests when 64-bit is selected as platform.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.6.3 (ALPHA 6)
 
 Bug Fixes:  
 - targetver.h, that has been removed from the project template in the previous version, has been added again.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.6.2 (ALPHA 6)
@@ -139,12 +224,24 @@ Bug Fixes:
 - The XML output mechanism has been changed: instead of piping the test results to a file via standard output, the boost mechanism is used (--log_sink=, --report_sink=).
   It is now possible to use std::cout in unit tests without affecting the test results (e.g. by using special characters like &, …).
 
+  Pre-Requisites:
+  - [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+    + Boost 1.49 and greater
+  - [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+    + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.6.1 (ALPHA 6)
 
 Bug Fixes:  
 - XML output file will be overwritten when having more than one unit test project. This is now fixed by writing unique xml files for each project in the solution.
 - Final bug fix: for target names different from the project name unit tests have not been displayed in the test explorer so far.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.5.4 (ALPHA 5)
@@ -161,6 +258,12 @@ Bug Fixes:
 Misc:  
 - Project template modified (file containing target version removed).
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.4 (ALPHA 4)
 
@@ -170,12 +273,24 @@ Features:
 Bug Fixes:  
 - When changing the output directory individually, the Boost Unit Test Adapter can now discover the unit test cases and does not throw an exception.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
+
 ---
 ### Version 0.3 (ALPHA 3)
 
 Bug Fixes:  
 - If a test case is commented out by `/*…*/`, the adapter does now ignore this test case and does not display or execute it any-more. Also, an exception is not thrown any-more.
 - If a test case containing the macro `BOOST_CHECK_THROW` fails, an additional empty line has been displayed below the error reason. This it now fixed.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.2 (ALPHA 2)
@@ -185,6 +300,12 @@ Bug Fixes:
 - When "creating" memory leaks (accidentally, for instance) the Unit Test Adapter does not throw an exception.
 - In the test explorer, error message provided by BOOST is displayed when using the macro `BOOST_CHECK_THROW()`.
 - When installing the Boost Unit Test Adapter directly from Visual Studio (go to __Tools__ -> __Extensions and Updates__-> __Online__ and search for term __Boost__), the Unit test adapter gets installed without any error.
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
 
 ---
 ### Version 0.1 (ALPHA 1)
@@ -196,3 +317,9 @@ Features:
 - Finding test case location in source
 - Running selective test cases
 - Search for a test case
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.49 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2012 Update 3 (Professional, Premium, Ultimate).
