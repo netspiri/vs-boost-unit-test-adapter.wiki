@@ -120,6 +120,12 @@ In order to keep the settings file as simple to read and use, external test runn
             </Exclude>
         </Filters>
 
+        <!--
+        UseBoost162Workaround - Enables/Disables the Boost 1.62 workaround. Allows the use of the test adapter with Boost Test released with Boost 1.62.
+        Default: 'false'|'0'
+        -->
+        <UseBoost162Workaround>false</UseBoost162Workaround>
+
     </BoostTest>
 
 </RunSettings>
@@ -129,3 +135,4 @@ In order to keep the settings file as simple to read and use, external test runn
 - [Sample](resources/runsettings/sample.runsettings)
 - [External Test Runner](resources/runsettings/sample-boost-external-test-runner.runsettings)
 - [Test Filters](resources/runsettings/sample-TestFilters.runsettings)
+- [Boost 1.62 Workaround](resources/runsettings/sample-boost-162-workaround.runsettings)

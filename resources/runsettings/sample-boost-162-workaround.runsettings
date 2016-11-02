@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+
+	<!-- Adapter Specific sections -->
+
+	<!-- BoostTest adapter -->
+	<BoostTest>
+        <UseBoost162Workaround>true</UseBoost162Workaround>
+	</BoostTest>
+
+</RunSettings>

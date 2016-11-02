@@ -8,3 +8,6 @@
 
 - My tests are failing after updating to v1.0.7.X
  - In v1.0.7.X, the adapter is now 'working directory' aware - previous versions assumed the working directory as the directory in which the test module is located (i.e. `$(TargetDir)`). The test module is now launched based on the working directory defined in the Visual Studio debugging property page (which defaults to `$(ProjectDir)`) or as expressed in the `<WorkingDirectory>` configuration option.
+
+- All my tests are failing with the error message `Boost Test result file was not found or is empty.` when using Boost Test released with Boost 1.62
+ - If you are compiling your module with Boost Test released with Boost 1.62, the test runner will fail to accept the command line arguments `--log_sink` and `--report_sink`. In order to remedy this, a workaround is available and can be enabled via `.runsettings` configuration. Refer to the [Configuration](Configuration) section for further information.
