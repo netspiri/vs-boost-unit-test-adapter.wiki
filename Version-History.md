@@ -20,8 +20,13 @@ Enhancements:
 - Added hyper linkable error stack trace.
 - When relative paths are used, test navigation from the test explorer is not available, so logger output has been added so as to warn user that relative paths are in use.
 - Enforced backward slashes for the working directory, that was causing the debugger to not launch.
-- Fixed installation failure when a .Net framework version is higher than 4.5
+- Fixed installation failure when a .NET framework version is higher than 4.5
 - Discovery timeout increased from a default of 5 seconds to 30 seconds.
+
+Contributions/Special Thanks:
+- Daniel Bonanno - Removal of Visual Studio 2012, 2013 support. Removal of Boost 1.59 support. Hyperlink-able stack trace.
+- @Flamefire - Fix path separators.
+- @mwu-tow - Overwrite PATH variable appropriately.
 
 ---
 ### Version 1.0.7
@@ -43,6 +48,9 @@ Enhancements:
 
 Breaking changes:
 - Boost Test adapter now takes into consideration the _Working Directory_ as specified in the _Debugging_ section of the project properties.
+
+Contributions/Special Thanks:
+- @GChiao - Access environment variables and working directory from Visual Studio instance. Place files in temporary directory.
 
 Pre-Requisites:
 - [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
