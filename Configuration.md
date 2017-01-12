@@ -30,7 +30,7 @@ In order to keep the settings file as simple to read and use, external test runn
         <ExecutionTimeoutMilliseconds>100</ExecutionTimeoutMilliseconds>
 
         <!--
-        DiscoveryTimeoutMilliseconds - Specifies the duration in milliseconds test process are allowed to execute in order to have their --list_content output analyzed until forcibly terminated.
+        DiscoveryTimeoutMilliseconds - Specifies the duration in milliseconds test process are allowed to execute in order to have their list_content output analyzed until forcibly terminated.
         Default: '5000'
         -->
         <DiscoveryTimeoutMilliseconds>100</DiscoveryTimeoutMilliseconds>
@@ -83,7 +83,7 @@ In order to keep the settings file as simple to read and use, external test runn
         <RunDisabledTests>true</RunDisabledTests>
 
         <!--
-        ForceListContent - Forces the use of '--list_content=DOT' even if the test module is not recognized as a safe module.
+        ForceListContent - Forces the use of 'list_content=DOT' even if the test module is not recognized as a safe module.
         Default: 'false'|'0'
         -->
         <ForceListContent>false</ForceListContent>
