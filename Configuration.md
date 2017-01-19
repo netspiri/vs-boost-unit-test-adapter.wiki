@@ -126,6 +126,12 @@ In order to keep the settings file as simple to read and use, external test runn
         -->
         <UseBoost162Workaround>false</UseBoost162Workaround>
 
+        <!--
+        PostTestDelay - Determines a delay (represented in milliseconds) which is applied following test execution to allow correct release of resources.
+        Default: 0
+        -->
+        <PostTestDelay>0</PostTestDelay>
+
     </BoostTest>
 
 </RunSettings>

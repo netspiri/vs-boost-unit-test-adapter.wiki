@@ -20,8 +20,9 @@ Enhancements:
 - Added hyper linkable error stack trace.
 - When relative paths are used, test navigation from the test explorer is not available, so logger output has been added so as to warn user that relative paths are in use.
 - Enforced backward slashes for the working directory, that was causing the debugger to not launch.
-- Fixed installation failure when a .NET framework version is higher than 4.5
+- Fixed installation failure when a .NET framework version is higher than 4.5.
 - Discovery timeout increased from a default of 5 seconds to 30 seconds.
+- Add `<PostTestDelay>` option.
 
 Contributions/Special Thanks:
 - Daniel Bonanno - Removal of Visual Studio 2012, 2013 support. Removal of Boost 1.59 support. Hyperlink-able stack trace.
