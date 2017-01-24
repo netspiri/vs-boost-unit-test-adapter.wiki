@@ -51,10 +51,13 @@ When a user decides to execute the tests, a separate `vstest.executionengine` pr
 
 ## References
 
-| Reference               | Link                                        |
-| ----------------------- | ------------------------------------------- |
-| Chutzpah Test Adapter   | https://github.com/mmanela/chutzpah         |
-| NUnit Test Adapter      | https://github.com/nunit/nunit3-vs-adapter  |
-| GoogleTest Test Adapter | https://github.com/markusl/GoogleTestRunner |
-| Anatomy of Chutzpah     | http://matthewmanela.com/blog/anatomy-of-the-chutzpah-test-adapter-for-vs-2012-rc/ |
-| Authoring a New Visual Studio Adapter | http://blogs.msdn.com/b/bhuvaneshwari/archive/2012/03/13/authoring-a-new-visual-studio-test-adapter.aspx |
+| Reference                                 | Link                                                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Visual Studio Test Platform               | https://github.com/Microsoft/vstest                                                                      |
+| Visual Studio Test Platform Documentation | https://github.com/Microsoft/vstest-docs                                                                 |
+| Anatomy of Chutzpah                       | http://matthewmanela.com/blog/anatomy-of-the-chutzpah-test-adapter-for-vs-2012-rc/                       |
+| Authoring a New Visual Studio Adapter     | http://blogs.msdn.com/b/bhuvaneshwari/archive/2012/03/13/authoring-a-new-visual-studio-test-adapter.aspx |
+| Chutzpah Test Adapter                     | https://github.com/mmanela/chutzpah                                                                      |
+| NUnit Test Adapter                        | https://github.com/nunit/nunit3-vs-adapter                                                               |
+| Google Test Test Adapter [1]              | https://github.com/markusl/GoogleTestRunner                                                              |
+| Google Test Test Adapter [2]              | https://github.com/csoltenborn/GoogleTestAdapter                                                         |
