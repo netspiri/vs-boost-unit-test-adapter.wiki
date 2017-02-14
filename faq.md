@@ -5,7 +5,7 @@
 
 - My tests are not being discovered
  - If the test adapter logs in the 'Test' section of the output pane do not list the test module, chances are that Visual Studio is not considering the module. This has been a known issue (Issue #167) with Visual Studio 2015 Update 2 and Update 3 in cases where the test module is located within a path which contains the '#' symbol.
- - In case the test executable fails on discovery (e.g. missing DLLs in PATH), the error should be logged in the 'Test' section of the output pane. In such cases, it is recommended to run the module outside the adapter to better analyse the issue.
+ - The test adapter tries to launch your test module in order to discover your tests. If your module fails to start (e.g. because it depends on DLLs which are not in your PATH), an error will be logged in the 'Test' section of the output pane. If you see such an error, try running your test module outside the adapter in order to analyse the issue.
  - Based on the discovery method chosen (either automatically or based on configuration), certain tests will not be discovered. In addition, based on how Boost.Test is compiled within your test module (compiled as part of the module or used via the shared library), will also affect test discovery. Consider using test filtering and setting the `<ForceListContent>` configuration element to aid in test discovery. Refer to the [Troubleshooting](Troubleshooting) section for further information.
 
 - My tests are failing after updating to v1.0.7.X
