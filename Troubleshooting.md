@@ -1,6 +1,6 @@
 # Troubleshooting
 
-## Boost Unit Test Adapter not discovering tests
+## Boost Unit Test Adapter not discovering tests (1)
 
 In case the Boost Unit Test Adapter is not discovering tests, it is suggested to check if the adapter is actually being called by Visual Studio so as to discover the tests.  This can be verified by checking for the presence of a particular log type in the section __Test__ of the __Output__ window.  The log that needs to be looked for, is the one similar to the snippet shown below, indicating that the Logger has been initialized.
 
@@ -15,6 +15,10 @@ Upon issuing the command `vstest.console.exe /ListDiscoverers /UseVsixExtensions
 Test adapter registration may vary from one Visual Studio version to the other. It is recommended that the extension is installed and properly tested for correct installation on supported versions.
 
 In case of such a scenario, the user is requested to open an issue in the relevant sections on GitHub providing a dump of the console as shown in this guide, stating which is the Visual Studio version utilized and the Boost Unit Test Adapter version that can be obtained from the __Extensions and Updates__ form in the Visual Studio IDE.
+
+## Boost Unit Test Adapter not discovering tests (2)
+
+The test adapter tries to launch the user's test module in order to discover tests. If the user's module fails to load (e.g. because it depends on DLLs which are not in the PATH), an error will be logged in the 'Test' section of the output pane. If such an error occurs, the easiest way to diagnose the source of the problem is to try launching the test module outside the adapter.
 
 ## Memory leaks not failing tests (despite setting) and/or standard Output not available
 
