@@ -1,6 +1,6 @@
 # Boost Unit Test Adapter Design
 
-The Boost Unit Test Adapter allows users to discover and execute [Boost Test](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/index.html) test cases from within the Visual Studio IDE. The adapter abides to Visual Studio's `Microsoft.VisualStudio.TestPlatform.ObjectModel` specifications which, in brief, expect an implementation to list tests available within a compiled module and be able to execute tests individually given either a module or a test case specification as input. For more information regarding Visual Studio's test platform, refer to the [Visual Studio Test Platform Primer](Visual-Studio-Test-Platform-Primer) article.
+The Boost Unit Test Adapter allows users to discover and execute [Boost Test](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/index.html) test cases from within the Visual Studio IDE. The adapter abides to Visual Studio's `Microsoft.VisualStudio.TestPlatform.ObjectModel` specifications which, in brief, expect an implementation to list tests available within a compiled module and be able to execute tests individually given either a module or a test case specification as input. For more information regarding Visual Studio's test platform, refer to the [Visual Studio Test Platform Primer](Visual-Studio-Test-Platform-Primer) article.
 
 The following is a high-level description of how the Boost Unit Test Adapter handles test discovery and execution for native C++ modules containing Boost Tests.
 

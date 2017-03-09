@@ -50,16 +50,16 @@ In order to keep the settings file as simple to read and use, external test runn
         <LogLevel>TestSuite</LogLevel>
 
         <!--
-        CatchSystemErrors - Set to 'true'|'1' to enable Boost Test's catch_system_errors.
-        Default: 'true'|'1'
-        Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html
+        CatchSystemErrors - Set to 'true'|'1' to force system exceptions (e.g. assert) to be treated as test errors.
+        Default: 'false'|'0'
+        Reference: http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html
         -->
-        <CatchSystemErrors>true</CatchSystemErrors>
+        <CatchSystemErrors>false</CatchSystemErrors>
 
         <!--
         DetectFloatingPointExceptions - Set to 'true'|'1' to enable Boost Test's detect_fp_exceptions.
         Default: 'false'|'0'
-        Reference: http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/detect_fp_exceptions.html
+        Reference: http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/detect_fp_exceptions.html
         -->
         <DetectFloatingPointExceptions>true</DetectFloatingPointExceptions>
 
