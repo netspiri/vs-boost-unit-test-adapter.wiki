@@ -70,7 +70,7 @@ In order to keep the settings file as simple to read and use, external test runn
 
         <!--
         TestBatchStrategy - Determines how tests should be grouped for execution.
-        Possible values: Source, TestSuite, TestCase.
+        Possible values: Source, One, TestSuite, TestCase.
         Default: TestCase
         -->
         <TestBatchStrategy>TestSuite</TestBatchStrategy>

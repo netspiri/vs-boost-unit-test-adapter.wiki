@@ -345,6 +345,7 @@ Please refer to the _detect_fp_exceptions_ [Boost Runtime Configuration](http://
 
 By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the `<TestBatchStrategy>` configuration option. This can be set to either:
 * `Source` - When a test case is to be executed, all tests defined within the same test module (executable/dll) are executed.
+* `One` - All selected test cases are executed in one test module execution. Available only in Boost 1.63 and greater.
 * `TestSuite` - When test cases are to be executed, all tests defined within the same test suite are executed in one process.
 * `TestCase` - Default behaviour. Test cases are executed in an individual process.
 
