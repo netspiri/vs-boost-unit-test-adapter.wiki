@@ -173,7 +173,7 @@ When the __Run All__ button is clicked, all __enabled__ test cases are executed 
 
 The execution of the tests can be monitored by selecting __Tests__ in the drop down menu available in the __Output window__.
 
-Note that pressing __Run All__ will not execute tests which are explicitly disabled using Boost Test's `utf::disabled()` and `utf::enabled_if_` decorators. For more details, see [Force Run Explicitly Disabled Tests](#force-run-explicitly-disabled-tests).
+Note that pressing __Run All__ will not execute tests which are explicitly disabled using Boost.Test's `utf::disabled()` and `utf::enabled_if_` decorators. For more details, see [Force Run Explicitly Disabled Tests](#force-run-explicitly-disabled-tests).
 
 ### Run Selected Test Cases  
 
@@ -361,7 +361,7 @@ By default, tests which are explicitly disabled using the Boost decorators _utf:
 
 #### Force List Content Discovery
 
-In order to deem an test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost Test eye-catchers. Unfortunately, this does not work if Boost Test is dynamically linked. In order to force the use of `--list_content = DOT` and benefit from improved discovery, set the `<ForceListContent>` configuration option to `true`. Note that this configuration element is automatically implied if the test module uses the `.test.boostd.exe` file extension.
+In order to deem a test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost.Test eye-catchers. Unfortunately, this does not work if Boost.Test is dynamically linked. In order to force the use of `--list_content=DOT` and benefit from improved discovery, set the `<ForceBoostVersion>` configuration option to the Boost version which was used for the development of the test module. Note that this configuration element is implied to be set as `<ForceBoostVersion>1.59</ForceBoostVersion>` if the test module uses the `.test.boostd.exe` or `.test.boost.exe` file extension.
 
 #### Utilization of an External Test Runner
 
@@ -399,7 +399,7 @@ The Boost Unit Test Adapter will issue the generated command and, upon process c
 
 ## Limitations
 
-- If the [log redirection functionality](http://www.boost.org/doc/libs/1_45_0/libs/test/doc/html/utf/user-guide/test-output/log-ct-config.html) of Boost test is used, the Boost Unit Test Adapter will not work. This is due to the fact that adapter internally uses the redirected log output.
+- If the [log redirection functionality](http://www.boost.org/doc/libs/1_45_0/libs/test/doc/html/utf/user-guide/test-output/log-ct-config.html) of Boost.Test is used, the Boost Unit Test Adapter will not work. This is due to the fact that adapter internally uses the redirected log output.
 
 ## License
 

@@ -42,7 +42,7 @@ In order to keep the settings file as simple to read and use, external test runn
         <FailTestOnMemoryLeak>true</FailTestOnMemoryLeak>
 
         <!--
-        LogLevel - Specify Boost Test log verbosity.
+        LogLevel - Specify Boost.Test log verbosity.
         Possible values: 'All', 'Success', 'TestSuite', 'Message', 'Warning', 'Error', 'CppException', 'SystemError', 'FatalError', 'Nothing'
         Default: 'TestSuite'
         Reference: http://www.boost.org/doc/libs/1_55_0/libs/test/doc/html/utf/user-guide/runtime-config/reference.html
@@ -57,14 +57,14 @@ In order to keep the settings file as simple to read and use, external test runn
         <CatchSystemErrors>false</CatchSystemErrors>
 
         <!--
-        DetectFloatingPointExceptions - Set to 'true'|'1' to enable Boost Test's detect_fp_exceptions.
+        DetectFloatingPointExceptions - Set to 'true'|'1' to enable Boost.Test's detect_fp_exceptions.
         Default: 'false'|'0'
         Reference: http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/detect_fp_exceptions.html
         -->
         <DetectFloatingPointExceptions>true</DetectFloatingPointExceptions>
 
         <!--
-        ExternalTestRunner - Describes the discovery and test execution mechanisms for Boost Test executables using a custom runner implementation. Refer to 'Additional Sample Configuration Files' for sample configurations.
+        ExternalTestRunner - Describes the discovery and test execution mechanisms for Boost.Test executables using a custom runner implementation. Refer to 'Additional Sample Configuration Files' for sample configurations.
         -->
         <!-- <ExternalTestRunner /> -->
 
@@ -83,10 +83,16 @@ In order to keep the settings file as simple to read and use, external test runn
         <RunDisabledTests>true</RunDisabledTests>
 
         <!--
+        DEPRECATED: Prefer the use of <ForceBoostVersion> instead
         ForceListContent - Forces the use of 'list_content=DOT' even if the test module is not recognized as a safe module.
         Default: 'false'|'0'
         -->
-        <ForceListContent>false</ForceListContent>
+        <!-- <ForceListContent>false</ForceListContent> -->
+
+        <!--
+        ForceBoostVersion - Forces the adapter to assume that all modules are Boost.Test modules using the specified Boost version. The adapter will assume the module's '--list_content' and '--version' capabilities from the specified Boost version.
+        -->
+        <ForceBoostVersion>1.63</ForceBoostVersion>
 
         <!--
         WorkingDirectory - Determines the working directory which is to be used during the discovery/execution of the test module. If the test module is executed within a Visual Studio test adapter session, the Working Directory defined in the 'Debug' property sheet configuration overrides this value.
@@ -121,7 +127,7 @@ In order to keep the settings file as simple to read and use, external test runn
         </Filters>
 
         <!--
-        UseBoost162Workaround - Enables/Disables the Boost 1.62 workaround. Allows the use of the test adapter with Boost Test released with Boost 1.62.
+        UseBoost162Workaround - Enables/Disables the Boost 1.62 workaround. Allows the use of the test adapter with Boost.Test released with Boost 1.62.
         Default: 'false'|'0'
         -->
         <UseBoost162Workaround>false</UseBoost162Workaround>

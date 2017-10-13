@@ -2,11 +2,11 @@
 
 The Boost Unit Test Adapter allows users to discover and execute [Boost Test](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/index.html) test cases from within the Visual Studio IDE. The adapter abides to Visual Studio's `Microsoft.VisualStudio.TestPlatform.ObjectModel` specifications which, in brief, expect an implementation to list tests available within a compiled module and be able to execute tests individually given either a module or a test case specification as input. For more information regarding Visual Studio's test platform, refer to the [Visual Studio Test Platform Primer](Visual-Studio-Test-Platform-Primer) article.
 
-The following is a high-level description of how the Boost Unit Test Adapter handles test discovery and execution for native C++ modules containing Boost Tests.
+The following is a high-level description of how the Boost Unit Test Adapter handles test discovery and execution for native C++ modules containing Boost.Test test cases.
 
 ## Test Discovery
 
-Once an `exe` or `dll` is successfully compiled and [filtered by path](User-Manual#boost-unit-test-adapter-configuration), the Boost Unit Test Adapter needs to verify if the module contains Boost Tests. Identifying test cases from C++ native modules has its fair share of challenges. In any case, test discovery should not be limited to one approach; multiple approaches should be available and one should fall-back to the other in case an approach fails to find tests.
+Once an `exe` or `dll` is successfully compiled and [filtered by path](User-Manual#boost-unit-test-adapter-configuration), the Boost Unit Test Adapter needs to verify if the module contains Boost.Test test cases. Test discovery is not limited to one approach and multiple approaches should be available. Should one approach fail to discover tests, it should fall-back to other discovery strategies.
 
 An appropriate discovery strategy is first identified for a given set of modules and later, these strategies are applied.
 
@@ -14,22 +14,24 @@ Currently, there are 2 main approaches to discovery (hereby referred simply as d
 
 ### _List Content_ Discoverer
 
-Boost Test 3 test runner allows test cases to be [listed](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html). A module is first tested to see whether this functionality is available and if so, the module is registered with this discovery approach. Only modules which are deemed as safe, that is modules which contain the `--list_content` debug symbol, are taken into consideration but this behaviour can be overriden via the `<ForceListContent>` configuration value which is ideal for cases where BOOST Test is dynamically linked. DOT test listings are then parsed via an [ANTLR4](http://www.antlr.org) generated grammar and later identified to the Visual Studio APIs.
+Boost.Test 3 test runner allows test cases to be [listed](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html). A module is first tested to see whether this functionality is available and if so, the module is registered with this discovery approach. Only modules which are deemed as safe, that is modules which contain the `--list_content` debug symbol, are taken into consideration but this behaviour can be overriden via the `<ForceBoostVersion>` [configuration](User-Manual#boost-unit-test-adapter-configuration) value which is ideal for cases where BOOST Test is dynamically linked. DOT test listings are then parsed via an [ANTLR4](http://www.antlr.org) generated grammar and later identified to the Visual Studio APIs.
+
+As from Boost.Test available in Boost 1.63, the module is also tested for its Boost version. This allows the adapter to enable/disable certain features based on the stated Boost version.
 
 ### _External_ Discoverer
 
-Via [test adapter configuration](User-Manual#boost-unit-test-adapter-configuration), users can specify an external Boost Test runner which should be responsible of listing and executing tests. If an external discoverer is configured, this takes precedence over the '_internal_' ones. External test runners also make use of the list content discovery mechanism.
+Via [test adapter configuration](User-Manual#boost-unit-test-adapter-configuration), users can specify an external Boost.Test runner which should be responsible of listing and executing tests. If an external discoverer is configured, this takes precedence over the '_internal_' ones. External test runners also make use of the list content discovery mechanism.
 
-Any and all discovered tests by any of the mentioned approach are then identified to the Visual Studio APIs. Test suite information, label information and enabled status are also provided to Visual Studio so that it is possible to categorize test cases via said traits.
+Any and all discovered tests by any of the mentioned approach are then identified to the Visual Studio APIs. Test suite information, label information and enabled status are also provided to Visual Studio so that it is possible to categorize test cases via said traits. Additional properties such as the Boost version are serialized as Visual Studio test case properties (which are transparent to the end user) to allow for interaction between the discovery and execution phases.
 
 ## Test Execution
 
-Once tests are discovered from a module, the Boost Test Adapter attempts to execute test cases. Each test case is individually executed in a separate process so that test results can be communicated immediately back to Visual Studio unless specified otherwise via the `<TestBatchStrategy>` configuration value. Results generated by the process are later parsed and sent to Visual Studio. Note that from Visual Studio 2015 Update 1, tests may also be executed in [parallel](http://blog.drorhelper.com/2015/12/vs2015-update-1-brings-back-parallel.html).
+Once tests are discovered from a module, the Boost Test Adapter attempts to execute test cases. Each test case is individually executed in a separate process so that test results can be communicated immediately back to Visual Studio unless specified otherwise via the `<TestBatchStrategy>` [configuration](User-Manual#boost-unit-test-adapter-configuration) value. Results generated by the process are later parsed and sent to Visual Studio. Note that from Visual Studio 2015 Update 1, tests may also be executed in [parallel](http://blog.drorhelper.com/2015/12/vs2015-update-1-brings-back-parallel.html).
 
 ### Test Execution Environment
 
-Test modules are executed as a separate process. On completion, test results (located within the user's temporary folder) are then parsed and communicated to Visual Studio. This process normally runs within the directory where the module is located i.e. the working directory is the same directory in which the executable is located and uses the general environment variables. These two properties can be modified via Visual Studio's _Debugging_ property page or, in the case of working directory, via the `.runsettings` configuration.
+Test modules are executed as a separate process or, possibly, within a Visual Studio debug context should the user choose to debug a test. On completion, test results (located within the user's temporary folder) are then parsed and communicated to Visual Studio. This process normally runs within the directory where the module is located i.e. the working directory is the same directory in which the executable is located and uses the general environment variables. These two properties can be modified via Visual Studio's _Debugging_ property page or, in the case of working directory, via the `.runsettings` configuration.
 
 ### Code Coverage
 
-Executing test cases individually can be slow, especially for code coverage since symbols need to be reloaded per process spawn. In an attempt to minimize this cost, tests are batched per test suite. Test cases contained within the same test suite are then executed in one go.
+Executing test cases individually can be slow, especially for code coverage since symbols need to be reloaded per process spawn. In an attempt to minimize this cost, tests are batched per test suite, that is test cases contained within the same test suite are then executed in one go. The rationale behind this is that users choosing to analyze code coverage are more interested in the code coverage results rather than the test results themselves.
