@@ -3,6 +3,32 @@
 _The version history is presented in descending order (i.e. the latest version updates are presented at the top of the page)_
 
 ---
+### Version 1.0.9
+
+Bug fixes:  
+- Support file paths which utilise characters from system (native) encoding.
+- Harden `--list_content=DOT` execution and react to process exit code.
+- Improve test adapter reaction to exceptional cases and note errors as test failures.
+
+Enhancements:
+- Added Boost version identification.
+- Added `One` test batch strategy (available as part of Boost.Test in Boost 1.63).
+- Suppress blocking assertion message boxes for test execution.
+- Added Boost 1.64, Boost 1.65 support.
+- Removed dependency over the need of debug symbols (PDB files).
+- Identify test adapter execution through `BUTA` environment variable.
+
+Contributions/Special Thanks:
+- @gastart - `BUTA` environment variable _red pill_
+- @LukaszMendakiewicz - Boost 1.64, Boost 1.65 support
+
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.60 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2015 (Community, Professional, Enterprise).
+
+---
 ### Version 1.0.8
 
 Breaking changes:
@@ -29,23 +55,29 @@ Contributions/Special Thanks:
 - @Flamefire - Fix path separators.
 - @mwu-tow - Overwrite PATH variable appropriately.
 
+Pre-Requisites:
+- [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
+  + Boost 1.60 and greater
+- [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
+  + Visual Studio 2015 (Community, Professional, Enterprise).
+
 ---
 ### Version 1.0.7
 
 Bug fixes:  
-- Better handling for cases when Boost Test report is not available. 
-- Memory leak reports are now scanned from standard error. 
-- Fix line number offsets when multi-line string literals are defined. 
-- Assume `BOOST_VERSION` macro. 
+- Better handling for cases when Boost Test report is not available.
+- Memory leak reports are now scanned from standard error.
+- Fix line number offsets when multi-line string literals are defined.
+- Assume `BOOST_VERSION` macro.
 
 New features:  
-- _Environment_ specified in project properties are now taken into consideration for test discovery/exectution. 
-- _Working Directory_ specified in project properties are now taken into consideration for test discovery/exectution. 
-- Support for [`--list_content=DOT`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery. 
-- Test `labels` are now exposed as test traits. 
+- _Environment_ specified in project properties are now taken into consideration for test discovery/exectution.
+- _Working Directory_ specified in project properties are now taken into consideration for test discovery/exectution.
+- Support for [`--list_content=DOT`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery.
+- Test `labels` are now exposed as test traits.
 
 Enhancements:  
-- Better formatting and handling for test context information. 
+- Better formatting and handling for test context information.
 
 Breaking changes:
 - Boost Test adapter now takes into consideration the _Working Directory_ as specified in the _Debugging_ section of the project properties.
@@ -69,18 +101,18 @@ Bug fixes:
 - Fix report and log `XML` format request for Boost 1.60.
 
 New features:  
-- Added configuration element `<CatchSystemErrors>` in the *.runsettings* file so as to support the functionality made available by the [*catch system errors*](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html) parameter in the Boost Unit Test Framework. 
-- Allow for configurable test execution. Tests can be batched depending on the `<TestBatchStrategy>` configuration element specified in the *.runsettings* file. 
+- Added configuration element `<CatchSystemErrors>` in the *.runsettings* file so as to support the functionality made available by the [*catch system errors*](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html) parameter in the Boost Unit Test Framework.
+- Allow for configurable test execution. Tests can be batched depending on the `<TestBatchStrategy>` configuration element specified in the *.runsettings* file.
 - Experimental support for [`--list_content`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery.
 
 Enhancements:  
-- Optimized the speed of the String literals filter algorithm. 
-- Optimized the Boost Test Keywords search algorithm so as to permit faster test discovery. 
-- Harden external test runner discovery. Tests can also be filtered by path. 
+- Optimized the speed of the String literals filter algorithm.
+- Optimized the Boost Test Keywords search algorithm so as to permit faster test discovery.
+- Harden external test runner discovery. Tests can also be filtered by path.
 - Allow `BOOST_TEST_` declarations to span over multiple lines.
 
 Contributions/Special Thanks:
-- @sergegers - Fix report and log `XML` format request for Boost 1.60, Allow `BOOST_TEST_` declarations to span over multiple lines. 
+- @sergegers - Fix report and log `XML` format request for Boost 1.60, Allow `BOOST_TEST_` declarations to span over multiple lines.
 - @teajay-fr - Harden external test runner discovery.
 
 Pre-Requisites:
@@ -133,6 +165,9 @@ New features:
 - Added support to Microsoft Visual Studio 2015 RC.
 - Added support that in case a source file is [excluded from build](resources/images/excluded_from_build.png) the source file is not parsed for any Boost Unit Tests.
 - Header files are now also parsed for Boost Unit Tests.
+
+Contributions/Special Thanks:
+- @gastart - Improved source code/pre-processor parsing, Memory leak detection/reporting, Documentation
 
 Pre-Requisites:
 - [Boost Libraries](http://www.boost.org/users/download/). The following versions are supported:
