@@ -14,7 +14,7 @@ Currently, there are 2 main approaches to discovery (hereby referred simply as d
 
 ### _List Content_ Discoverer
 
-Boost.Test 3 test runner allows test cases to be [listed](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html). A module is first tested to see whether this functionality is available and if so, the module is registered with this discovery approach. Only modules which are deemed as safe, that is modules which contain the `--list_content` debug symbol, are taken into consideration but this behaviour can be overriden via the `<ForceBoostVersion>` [configuration](User-Manual#boost-unit-test-adapter-configuration) value which is ideal for cases where Boost.Test is dynamically linked. DOT test listings are then parsed via an [ANTLR4](http://www.antlr.org) generated grammar and later identified to the Visual Studio APIs.
+Boost.Test 3 test runner allows test cases to be [listed](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html). A module is first tested to see whether this functionality is available and if so, the module is registered with this discovery approach. Only modules which are deemed as safe, that is modules which contain the `--list_content` markers (help text, environment variable identifier, etc.), are taken into consideration but this behaviour can be overriden via the `<ForceBoostVersion>` [configuration](User-Manual#boost-unit-test-adapter-configuration) value which is ideal for cases where Boost.Test is dynamically linked. DOT test listings are then parsed via an [ANTLR4](http://www.antlr.org) generated grammar and later identified to the Visual Studio APIs.
 
 As from Boost.Test available in Boost 1.63, the module is also tested for its Boost version. This allows the adapter to enable/disable certain features based on the stated Boost version.
 
@@ -34,4 +34,4 @@ Test modules are executed as a separate process or, possibly, within a Visual St
 
 ### Code Coverage
 
-Executing test cases individually can be slow, especially for code coverage since symbols need to be reloaded per process spawn. In an attempt to minimize this cost, tests are batched per test suite, that is test cases contained within the same test suite are then executed in one go. The rationale behind this is that users choosing to analyze code coverage are more interested in the code coverage results rather than the test results themselves.
+Executing test cases individually can be slow, especially for code coverage since symbols need to be reloaded per process spawn. In an attempt to minimize this cost, tests are grouped using the most optimal test batching strategy, meaning that ideally, more than one test case is executed in one go. The rationale behind this is that users choosing to analyze code coverage are more interested in the code coverage results rather than the test results themselves.

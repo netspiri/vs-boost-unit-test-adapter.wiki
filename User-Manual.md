@@ -189,7 +189,7 @@ The test cases can be grouped by any of the four options given in the table belo
 | Group Type    | Description |
 | ------------- | ----------- |
 | Project       | Groups test cases according to its project’s name. |
-| Traits/Suites | Groups test cases according to the suite and label it belongs to, as well as by whether they are enabled or disabled |
+| Traits/Suites | Groups test cases according to the suite and label it belongs to, as well as by whether they are enabled or disabled. |
 | Outcome       | Groups test cases by execution results: Failed Tests, Skipped Tests, and Passed Tests. |
 | Duration      | Groups test cases by execution time: Fast (\<100 ms), Medium (>100 ms), and Slow (>1 sec). |
 | Class         | Unsupported by the Boost Unit Test Adapter. |
@@ -238,7 +238,7 @@ After a unit test has been executed, single-click the test case to view the summ
 
 ### Find the Error Location in Source
 
-For tests which fail, apart from the __Output__ hyperlink, a  __StackTrace__ hyperlink is also shown. Clicking on this hyperlink will focus the source code window on the file and line number of the __first__ error which caused the test to fail.
+For tests which fail, apart from the __Output__ hyperlink, a  __StackTrace__ hyperlink is also shown. Clicking on this hyperlink will focus the source code window on the file and line number of the __last__ error which caused the test to fail.
 
  ![image](resources/images/unit_test_error_location.PNG)  
 
@@ -283,7 +283,7 @@ Note that code coverage does not report standard output, standard error and memo
 
 The top snippet shows the tests being executed __not__ for code coverage analysis purposes and as it can be noticed the tests are executed individually. This is done so as to permit the extraction of the standard output and the detection of memory leaks.
 
-The bottom snippet shows the tests being executed for code coverage purposes and as it can be noticed the tests are executed in a batch, grouped at a test suite level.
+The bottom snippet shows the tests being executed for code coverage purposes and as it can be noticed the tests are executed in a batch, grouped using the most suitable strategy.
 
 For further information about code coverage in Visual Studio, please refer to the [_Using Code Coverage to Determine How Much Code is being Tested_](https://msdn.microsoft.com/en-us/library/dd537628.aspx) MSDN article.
 
@@ -343,10 +343,13 @@ Please refer to the _detect_fp_exceptions_ [Boost Runtime Configuration](http://
 #### Configure Test Batching Strategy
 
 By default, the Boost Unit Test Adapter will execute each and every test case in an individual process. If this is behaviour is not to one's liking, this can be modified via the `<TestBatchStrategy>` configuration option. This can be set to either:
-* `Source` - When a test case is to be executed, all tests defined within the same test module (executable/dll) are executed.
-* `One` - All selected test cases are executed in one test module execution. Available only in Boost 1.63 and greater.
-* `TestSuite` - When test cases are to be executed, all tests defined within the same test suite are executed in one process.
-* `TestCase` - Default behaviour. Test cases are executed in an individual process.
+
+| Test Batching Strategy | Description |
+| ------------- | ----------- |
+| `Source` | All tests defined within the same test module (executable/dll) are executed in one process. |
+| `One` | All selected test cases are executed in one process should the test module be a valid Boost 1.63 module (otherwise falls-back to `TestSuite` strategy). |
+| `TestSuite` | All tests defined within the same test suite are executed in one process. |
+| `TestCase` | Default behaviour. Test cases are executed in an individual process. |
 
 #### Filtering Tests
 
@@ -360,7 +363,7 @@ By default, tests which are explicitly disabled using the Boost decorators _utf:
 
 #### Force List Content Discovery
 
-In order to deem a test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost.Test eye-catchers. Unfortunately, this does not work if Boost.Test is dynamically linked. In order to force the use of `--list_content=DOT` and benefit from improved discovery, set the `<ForceBoostVersion>` configuration option to the Boost version which was used for the development of the test module.
+In order to deem a test module executable as safe, the Boost Unit Test Adapter will check the generated executable for Boost.Test eye-catchers. Unfortunately, this does not work if Boost.Test is dynamically linked. In order to force the use of `--list_content=DOT` and benefit from improved discovery, set the `<ForceBoostVersion>` configuration option to the Boost version which was used for the development of the test module.
 
 Alternatively, should the test module file name (including extension) ends in `test.boostd.exe` or `test.boost.exe`, the adapter assumes that the module is a safe Boost.Test module. Note that the `<ForceBoostVersion>` configuration element is implied to be set as `<ForceBoostVersion>1.59</ForceBoostVersion>` if the test module ends in either `test.boostd.exe` or `test.boost.exe`.
 
@@ -392,9 +395,9 @@ The configuration of the execution phase is performed via the information elemen
 
 The Boost Unit Test Adapter will replace the sub-string __{source}__ with the full path and name of the project and __{boost-args}__ with the boost arguments so as to run the test. An example of the command generated is
 
-`
+```bat
 C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--run_test=SpecialCharactersInIdentifier" "--log_format=xml" "--log_level=test_suite" "--log_sink=SpecialCharacters.exe.test.log.xml" "--report_format=xml" "--report_level=detailed" "--report_sink=SpecialCharacters.exe.test.report.xml" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
-`
+```
 
 The Boost Unit Test Adapter will issue the generated command and, upon process completion, it will read the generated tests results in XML format (in format that is typically generated by Boost Unit Test Framework XML format) along with the standard output and standard error stream output and then display the test results accordingly in the Test Explorer window.
 
