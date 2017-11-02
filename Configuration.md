@@ -2,9 +2,9 @@
 
 ## Overview
 
-As described in the [User Manual](User-Manual#Boost Unit Test Adapter Configuration), the Boost Unit Test Adapter can be configured. This article aims to provide a more technical explanation of the file contents using in-line comments. It is possible to use this as a base for your configuration needs and tweak accordingly.
+As described in the [[User-Manual|User-Manual#boost-unit-test-adapter-configuration]], the Boost Unit Test Adapter can be configured. This article aims to provide a more technical explanation of the file contents using in-line comments. It is possible to use this as a base for your configuration needs and tweak accordingly.
 
-In order to keep the settings file as simple to read and use, external test runner settings are omitted. For sample configurations for external test runner support, refer to the [Additional Sample Configuration Files](#Additional Sample Configuration Files) section.
+In order to keep the settings file as simple to read and use, external test runner settings are omitted. For sample configurations for external test runner support, refer to the [Additional Sample Configuration Files](#additional-sample-configuration-files) section.
 
 ## Boost Unit Test Adapter Sample Configuration
 
