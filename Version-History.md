@@ -5,11 +5,6 @@ _The version history is presented in descending order (i.e. the latest version u
 ---
 ### Version 1.0.9
 
-Bug fixes:  
-- Support file paths which utilise characters from system (native) encoding.
-- Harden `--list_content=DOT` execution and react to process exit code.
-- Improve test adapter reaction to exceptional cases and note errors as test failures.
-
 Enhancements:
 - Added Boost version identification.
 - Added `One` test batch strategy (available as part of Boost.Test in Boost 1.63).
@@ -17,6 +12,11 @@ Enhancements:
 - Added Boost 1.64, Boost 1.65 support.
 - Removed dependency over the need of debug symbols (PDB files).
 - Identify test adapter execution through `BUTA` environment variable.
+
+Bug fixes:  
+- Support file paths which utilise characters from system (native) encoding.
+- Harden `--list_content=DOT` execution and react to process exit code.
+- Improve test adapter reaction to exceptional cases and note errors as test failures.
 
 Contributions/Special Thanks:
 - @gastart - `BUTA` environment variable _red pill_
@@ -27,6 +27,9 @@ Pre-Requisites:
   + Boost 1.60 and greater
 - [Microsoft Visual Studio](https://www.visualstudio.com/). The following versions are supported:
   + Visual Studio 2015 (Community, Professional, Enterprise).
+
+Note:
+- [Test Adapter for Boost.Test](https://github.com/microsoft/vs-boost-unit-test-adapter) for Visual Studio 2017 is now available from the [Visual Studio Gallery](https://marketplace.visualstudio.com/items?itemName=VisualCPPTeam.TestAdapterforBoostTest) courtesy of Microsoft.
 
 ---
 ### Version 1.0.8
