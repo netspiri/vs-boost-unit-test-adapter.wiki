@@ -2,15 +2,15 @@
 
 ## Boost Unit Test Adapter not discovering tests (1)
 
-In case the Boost Unit Test Adapter is not discovering tests, it is suggested to check if the adapter is actually being called by Visual Studio so as to discover the tests.  This can be verified by checking for the presence of a particular log type in the section __Test__ of the __Output__ window.  The log that needs to be looked for, is the one similar to the snippet shown below, indicating that the Logger has been initialized.
+In case the Boost Unit Test Adapter is not discovering tests, it is suggested to check if the adapter is actually being called by Visual Studio so as to discover the tests. This can be verified by checking for the presence of a particular log type in the section __Test__ of the __Output__ window. The log that needs to be looked for, is the one similar to the snippet shown below, indicating that the Logger has been initialized.
 
 ![image](resources/images/logger_initialized.png)
 
-If the presence of this log entry is not found, there could be an issue with the adapter registration in Visual Studio.  The registered adapters can be listed via the __Developer Command Prompt__ for the specific Visual Studio version being utilized.  For instance, for Visual Studio 2015, __Developer Command Prompt for VS2015__ needs to be utilized as shown below.
+If the presence of this log entry is not found, there could be an issue with the adapter registration in Visual Studio. The registered adapters can be listed via the __Developer Command Prompt__ for the specific Visual Studio version being utilized. For instance, for Visual Studio 2015, __Developer Command Prompt for VS2015__ needs to be utilized as shown below.
 
 ![image](resources/images/test_adapter_registration_vs2015.PNG)
 
-Upon issuing the command `vstest.console.exe /ListDiscoverers /UseVsixExtensions:true` the listing for Boost Test Adapter should appear as shown in the above snippet.  If no listing for the Boost Test Adapter appears  or any of the __Supported File Types__ (_dll_ or _exe_) is/are missing, the Boost Test Adapter will not be called by Visual Studio to discover tests.
+Upon issuing the command `vstest.console.exe /ListDiscoverers /UseVsixExtensions:true` the listing for Boost Test Adapter should appear as shown in the above snippet. If no listing for the Boost Test Adapter appears or any of the __Supported File Types__ (_dll_ or _exe_) is/are missing, the Boost Test Adapter will not be called by Visual Studio to discover tests.
 
 Test adapter registration may vary from one Visual Studio version to the other. It is recommended that the extension is installed and properly tested for correct installation on supported versions.
 
@@ -18,7 +18,7 @@ In case of such a scenario, the user is requested to open an issue in the releva
 
 ## Boost Unit Test Adapter not discovering tests (2)
 
-The test adapter tries to launch the user's test module in order to discover tests. If the user's module fails to load (e.g. because it depends on DLLs which are not in the PATH), an error will be logged in the 'Test' section of the output pane. If such an error occurs, the easiest way to diagnose the source of the problem is to try launching the test module outside the adapter.
+The test adapter tries to launch the user's test module in order to discover tests. If the user's module fails to load (e.g. because it depends on DLLs which are not in the PATH), an error will be logged in the 'Test' section of the output pane (generally, the error manifests as discovery failure due to a non-zero process exit code). If such an error occurs, the easiest way to diagnose the source of the problem is to try launching the test module outside the adapter.
 
 ## Memory leaks not failing tests (despite setting) and/or standard Output not available
 
@@ -40,15 +40,15 @@ In case a _.runsettings_ file is being used in which configuration in relation t
                 <ModulePath>.*\.exe$</ModulePath>
               </Include>
               <Exclude>
-               <ModulePath>.*boosttestadapter\.dll$</ModulePath>            
+               <ModulePath>.*boosttestadapter\.dll$</ModulePath>
               </Exclude>
             </ModulePaths>
 
             <!-- Match fully qualified names of functions: -->
             <!-- (Use "\." to delimit namespaces in C# or Visual Basic, "::" in C++.)  -->
             <Functions>
-              <Exclude>                 
-                <Function>^boost::.*</Function>                
+              <Exclude>
+                <Function>^boost::.*</Function>
                 <Function>^UnitTestUnitTest::.*</Function>
                 <Function>^.*::PrintDataStructure</Function>
                 <!--TestCases Exclusion-->
@@ -58,7 +58,7 @@ In case a _.runsettings_ file is being used in which configuration in relation t
             <!-- Match attributes on any code element: -->
             <Attributes>
               <Exclude>
-                <!-- Don’t forget "Attribute" at the end of the name -->               
+                <!-- Don’t forget "Attribute" at the end of the name -->
               </Exclude>
             </Attributes>
 
@@ -95,7 +95,7 @@ In case a _.runsettings_ file is being used in which configuration in relation t
 </RunSettings>
 
 ```
-Visual studio will request the Boost Unit Test adapter to run the tests in code coverage mode, irrespective whether the user requested the code coverage analysis or not.  This behaviour will occur even if the specific Visual Studio version being utilized does not have support for code coverage analysis (the feature is only available in Visual Studio Ultimate or in Visual Studio Premium).  This will have the effect as documented in section [Analyzing code coverage for boost tests](User-Manual#analyzing-code-coverage-for-boost-tests) of the readme, where the standard output, the standard error and the memory leak information will not be made available. The suggested workaround is to make use of a different _.runsettings_ configuration file, not containing a code coverage configuration section, whilst execution code not for coverage analysis purposes.
+Visual studio will request the Boost Unit Test adapter to run the tests in code coverage mode, irrespective whether the user requested the code coverage analysis or not. This behaviour will occur even if the specific Visual Studio version being utilized does not have support for code coverage analysis (the feature is only available in Visual Studio Enterprise). This will have the effect (as documented in [Analyzing code coverage for boost tests](User-Manual#analyzing-code-coverage-for-boost-tests)) where the standard output, the standard error and the memory leak information will not be made available. The suggested workaround is to make use of a different _.runsettings_ configuration file, not containing a code coverage configuration section, whilst executing code not for coverage analysis purposes.
 
 ## Test module crashes right after compilation
 
@@ -107,7 +107,7 @@ Inside the Test Explorer window, double clicking on the tests or using the F12 k
 
 ![image](resources/images/use_full_paths.png)
 
-This issue occurs since Boost Test makes use of the `__FILE__` macro whose value depends on the `/FC` compilation switch (implicitly defined when using debug options e.g. `/ZI`). Using `/FC` will force the `__FILE__` macro to expand to a fully qualified path, thus allowing the test explorer to correctly navigate to the test case.
+This issue occurs since Boost.Test makes use of the `__FILE__` macro whose value depends on the `/FC` compilation switch (implicitly defined when using debug options e.g. `/ZI`). Using `/FC` will force the `__FILE__` macro to expand to a fully qualified path, thus allowing the test explorer to correctly navigate to the test case.
 
 ## Filing issues
 

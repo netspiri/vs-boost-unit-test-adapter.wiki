@@ -33,19 +33,19 @@ Contributions/Special Thanks:
 ### Version 1.0.7
 
 Bug fixes:  
-- Better handling for cases when Boost Test report is not available.  
-- Memory leak reports are now scanned from standard error.  
-- Fix line number offsets when multi-line string literals are defined.  
-- Assume `BOOST_VERSION` macro.  
+- Better handling for cases when Boost Test report is not available. 
+- Memory leak reports are now scanned from standard error. 
+- Fix line number offsets when multi-line string literals are defined. 
+- Assume `BOOST_VERSION` macro. 
 
 New features:  
-- _Environment_ specified in project properties are now taken into consideration for test discovery/exectution.  
-- _Working Directory_ specified in project properties are now taken into consideration for test discovery/exectution.  
-- Support for [`--list_content=DOT`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery.  
-- Test `labels` are now exposed as test traits.  
+- _Environment_ specified in project properties are now taken into consideration for test discovery/exectution. 
+- _Working Directory_ specified in project properties are now taken into consideration for test discovery/exectution. 
+- Support for [`--list_content=DOT`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery. 
+- Test `labels` are now exposed as test traits. 
 
 Enhancements:  
-- Better formatting and handling for test context information.  
+- Better formatting and handling for test context information. 
 
 Breaking changes:
 - Boost Test adapter now takes into consideration the _Working Directory_ as specified in the _Debugging_ section of the project properties.
@@ -69,18 +69,18 @@ Bug fixes:
 - Fix report and log `XML` format request for Boost 1.60.
 
 New features:  
-- Added configuration element `<CatchSystemErrors>` in the *.runsettings* file so as to support the functionality made available by the [*catch system errors*](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html) parameter in the Boost Unit Test Framework.  
-- Allow for configurable test execution. Tests can be batched depending on the `<TestBatchStrategy>` configuration element specified in the *.runsettings* file.  
+- Added configuration element `<CatchSystemErrors>` in the *.runsettings* file so as to support the functionality made available by the [*catch system errors*](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/catch_system.html) parameter in the Boost Unit Test Framework. 
+- Allow for configurable test execution. Tests can be batched depending on the `<TestBatchStrategy>` configuration element specified in the *.runsettings* file. 
 - Experimental support for [`--list_content`](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference/list_content.html) test discovery.
 
 Enhancements:  
-- Optimized the speed of the String literals filter algorithm.  
-- Optimized the Boost Test Keywords search algorithm so as to permit faster test discovery.  
-- Harden external test runner discovery. Tests can also be filtered by path.  
+- Optimized the speed of the String literals filter algorithm. 
+- Optimized the Boost Test Keywords search algorithm so as to permit faster test discovery. 
+- Harden external test runner discovery. Tests can also be filtered by path. 
 - Allow `BOOST_TEST_` declarations to span over multiple lines.
 
 Contributions/Special Thanks:
-- @sergegers - Fix report and log `XML` format request for Boost 1.60, Allow `BOOST_TEST_` declarations to span over multiple lines.  
+- @sergegers - Fix report and log `XML` format request for Boost 1.60, Allow `BOOST_TEST_` declarations to span over multiple lines. 
 - @teajay-fr - Harden external test runner discovery.
 
 Pre-Requisites:
@@ -120,13 +120,13 @@ Misc:
 - Released code as open source
 
 New features:  
-- In the previous versions of the Boost Unit Test Adapter, there was no reporting with respect to memory leaks. The memory leaks information reported by Boost Unit Test Framework is now being parsed and reported to the user.  The user is also given the possibility to fail a test if any memory leaks are discovered via a user settable option.
-- In the previous versions only the last test result of a particular unit test was reported back to the user.  In this new version, the user is able to see all the test results respective to a test.
+- In the previous versions of the Boost Unit Test Adapter, there was no reporting with respect to memory leaks. The memory leaks information reported by Boost Unit Test Framework is now being parsed and reported to the user. The user is also given the possibility to fail a test if any memory leaks are discovered via a user settable option.
+- In the previous versions only the last test result of a particular unit test was reported back to the user. In this new version, the user is able to see all the test results respective to a test.
 - All the output (being what is commonly referred to as stdout and stderr) generated by a unit test is reported into an output screen accessible at unit test level.
 - Any exceptions raised by the Boost Unit Test Adapter itself and any informational logs are now logged to a log file.
 - Added support for nested test suites. The user is able to deduce the nesting level via the naming of the testcase as presented in the test explorer.
 - Replaced and updated the user manual which was previously in a pdf format to one written in a GitHub flavoured markdown format.
-- The user can now specify an execution timeout.  If a test takes more than a configurable amount of time, the test is considered as failed.
+- The user can now specify an execution timeout. If a test takes more than a configurable amount of time, the test is considered as failed.
 - Conditional Inclusions statements such as `#if....#elif....#else....#endif`, `#ifdef, #if defined, #ifndef, #if !defined` are now supported with some limitations on the conditional complexity.
 - Filtering for multi-line comments and single line comments are now much more robust.
 - Created a __Boost External Test Runner__ so that users can execute Boost Unit test project compiled as a dynamic link library.

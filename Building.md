@@ -4,10 +4,10 @@
 
 * The Boost Unit Test Adapter for Visual Studio was mainly developed using __Microsoft Visual Studio 2015__.
 
-* In order for Visual Studio to be able to open all the projects within the Boost Unit Test Adapter solution, the [Visual Studio Software Development Kit (SDK)](https://msdn.microsoft.com/en-us/library/bb166441(v=vs.110).aspx) needs to be installed. If the SDK is not installed for the Visual Studio version in which the Boost Unit Test adapter solution is opened with, Visual Studio will raise an error with the __BoostTestPlugin__ project and tag it as _incompatible_ with an error saying _This project is incompatible with current edition of Visual Studio_ with no indication saying that the issue is that the Visual Studio SDK is not installed.  
+* In order for Visual Studio to be able to open all the projects within the Boost Unit Test Adapter solution, the [Visual Studio Software Development Kit (SDK)](https://msdn.microsoft.com/en-us/library/bb166441(v=vs.110).aspx) needs to be installed. If the SDK is not installed for the Visual Studio version in which the Boost Unit Test adapter solution is opened with, Visual Studio will raise an error with the __BoostTestPlugin__ project and tag it as _incompatible_ with an error saying _This project is incompatible with current edition of Visual Studio_ with no indication saying that the issue is that the Visual Studio SDK is not installed. 
  * Please note that this may not be necessary when using Visual Studio 2015 (or later versions).
 
-* The Unit Test project for the adapter is based on [NUnit](http://www.nunit.org/) testing framework. Development was done using Version 2.6.4.  
+* The Unit Test project for the adapter is based on [NUnit](http://www.nunit.org/) testing framework. Development was done using Version 2.6.4. 
 
 *  The software components [log4net](http://logging.apache.org/log4net/), [NUnit](http://www.nunit.org/) and [FakeItEasy](http://fakeiteasy.github.io/) and several others are managed via the package manager [NuGet](https://www.nuget.org/) which, starting from Visual Studio 2012, is included in every edition of Visual Studio apart from the Express/Community and the TFS editions.
 
@@ -43,7 +43,7 @@ Building the project just requires the user to select the desired solution confi
 
 The process of debugging and stepping through the Boost Unit Test Adapter code is:
 
-1) The solution must be in a buildable state.  
+1) The solution must be in a buildable state. 
 2) The __BoostTestPlugin__ must be set as the startup project. This is done by clicking on the  _Set as StartUp project_ in the right click context menu upon the __BoostTestPlugin__ project.
 
 ![image](resources/images/set_as_startup_project.png)

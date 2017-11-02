@@ -105,9 +105,10 @@ In case multiple Boost library versions are utilized, when naming the environmen
 
 - Double click BoostTestPlugin.vsix. This will install the Boost Unit Test Project template, Boost Unit Test File template and Boost Unit Test Adapter extension.
 - Follow the optional installation steps as described in section [Other optional settings](#other-optional-settings) so as to create the environment variables. This is a one time process so if this has already been done, this step can be skipped.
-- Create a new project using the __Boost Unit Test Project__ template available in the Add New Project dialog. This can be found under: __Installed__ -> __Visual C++__ -> __Test__ -> __Boost Unit Test Project__.
-- This will result in a new solution having a project which contains 2 header files (viz. stdafx.h and targetver.h) and 3 source files (viz. stdafx.cpp, BoostUnitTestSample.cpp and BoostUnitTest.cpp).
-- Set the Platform Toolset property value of the newly added project. This can be found under: Project Property Pages -> __Configuration Properties__ -> __General__ -> __Platform Toolset__.
+- Create a new command line project which will contain your Boost.Test code.
+ - For easier setup, use the __Boost Unit Test Project__ template available in the Add New Project dialog. This can be found under: __Installed__ -> __Visual C++__ -> __Test__ -> __Boost Unit Test Project__.
+   - This will result in a new solution having a project which contains 2 header files (viz. stdafx.h and targetver.h) and 3 source files (viz. stdafx.cpp, BoostUnitTestSample.cpp and BoostUnitTest.cpp).
+   - Set the Platform Toolset property value of the newly added project. This can be found under: Project Property Pages -> __Configuration Properties__ -> __General__ -> __Platform Toolset__.
 - Build the solution and make sure that the project built correctly.
 - Once a successful build is achieved, the test cases should have been discovered and made visible in the __Test Explorer Window__. (If the __Test Explorer Window__ is not visible, it can be accessed via the menu item __Test__ -> __Windows__ -> __Test Explorer__).
 - The test cases appear with a light blue icon, indicating that they are newly discovered.
@@ -118,21 +119,21 @@ In case multiple Boost library versions are utilized, when naming the environmen
 
 ### Add a New Boost Project Using the Boost Unit Test Project Template
 
-A new project can be added using the Boost Unit Test Project template available in the __Add New Project__ context menu. This can be found under __Installed__ -> __Visual C++__ -> __Test__ -> __Boost Unit Test Project__ as shown in the below snippet.   
+A new project can be added using the Boost Unit Test Project template available in the __Add New Project__ context menu. This can be found under __Installed__ -> __Visual C++__ -> __Test__ -> __Boost Unit Test Project__ as shown in the below snippet.
 
 ![image](resources/images/boost_unit_test_project.png)   
 
-This will result in the creation of a new solution having a project which contains 2 header files (viz. stdafx.h and targetver.h) and 3 source files (viz. stdafx.cpp, BoostUnitTestSample.cpp and BoostUnitTest.cpp) as shown below.  
+This will result in the creation of a new solution having a project which contains 2 header files (viz. stdafx.h and targetver.h) and 3 source files (viz. stdafx.cpp, BoostUnitTestSample.cpp and BoostUnitTest.cpp) as shown below.
 
 ![image](resources/images/boost_unit_test_project_files.png)  
 
-The relevant platform toolset property value need to set next for the newly created project.  This property can be accessed via the Property Pages -> __Configuration Properties__ -> __General__ -> __Platform Toolset__ as shown also in the below snippet.
+The relevant platform toolset property value need to set next for the newly created project. This property can be accessed via the Property Pages -> __Configuration Properties__ -> __General__ -> __Platform Toolset__ as shown also in the below snippet.
 
 ![image](resources/images/platform_toolset.png)
 
-It is important to note that by default the __Boost Unit Test Project__ template does not have any value set for __Platform Toolset__ property.  This means that by default, the property value is set to whatever Visual Studio version is the project being created and compiled with. Failure to properly set the __Platform Toolset__ version might cause linking failures in case any compiled libraries are not available for the __Platform Toolset__ version selected.  
+It is important to note that by default the __Boost Unit Test Project__ template does not have any value set for __Platform Toolset__ property. This means that by default, the property value is set to whatever Visual Studio version is the project being created and compiled with. Failure to properly set the __Platform Toolset__ version might cause linking failures in case any compiled libraries are not available for the __Platform Toolset__ version selected.
 
-As soon as a Boost Project is newly created using the Boost Unit Test Project template, it is suggested that the solution is built so as to make sure that no compilation or linking issues occur. The most common issue is that users might have incorrect references of either the Boost includes path or the Boost library paths, so in case of compiler warnings of include files not found, undefined identifiers or linker issues, it is suggested to check the __Additional Include Directories__ and the __Additional Library Directories__ as shown in the below two snippets.  The configuration shown in the below two snippets assume that the steps as indicated in section [Optional one time settings](#optional-one-time-settings) have been followed. In case not, the user has to write the paths of the Boost include directories and the Boost library directory respectively.  
+As soon as a Boost Project is newly created using the Boost Unit Test Project template, it is suggested that the solution is built so as to make sure that no compilation or linking issues occur. The most common issue is that users might have incorrect references of either the Boost includes path or the Boost library paths, so in case of compiler warnings of include files not found, undefined identifiers or linker issues, it is suggested to check the __Additional Include Directories__ and the __Additional Library Directories__ as shown in the below two snippets. The configuration shown in the below two snippets assume that the steps as indicated in section [Optional one time settings](#optional-one-time-settings) have been followed. In case not, the user has to write the paths of the Boost include directories and the Boost library directory respectively.
 
 ![image](resources/images/boost_includes_path.png)  
 
@@ -140,24 +141,22 @@ As soon as a Boost Project is newly created using the Boost Unit Test Project te
 
 Another common pitfall is having an incorrectly set __Platform Toolset__ version. This generally occurs because in case the Boost pre-compiled binaries are utilized, some Boost libraries might not be available for certain levels of __Platform Toolset__ utilized. In such case it is suggested to change the __Platform Toolset__ version according the __Platform Toolset__ the library has been built for, which can be generally easily identified via the library filename(s) as shown in the below snippet.
 
-
 ![image](resources/images/indentifying_boost_library_toolset.png)    
 
 Once a successful build is achieved, the test cases should have been discovered and should be visible in the __Test Explorer Window__. (If the __Test Explorer Window__ is not visible, it can be accessed here via the menu item __Test__ -> __Windows__ -> __Test Explorer__ as shown in the below snippet.)
 
 ![image](resources/images/accessing_the_test_explorer_window.png)  
 
-
 ### Add a New Boost Unit Test File Using the Boost Unit Test File Template
 
-A new file can be added using the __Boost Unit Test File__ template available via the context menu __Add__ -> __New Item__ and selecting __Boost Unit Test File__ under __Visual C++__->__Test__ dialog as shown in the below two snippets.  
+A new file can be added using the __Boost Unit Test File__ template available via the context menu __Add__ -> __New Item__ and selecting __Boost Unit Test File__ under __Visual C++__->__Test__ dialog as shown in the below two snippets.
 
 ![image](resources/images/context_menu_add_new_item.png)  
 ![image](resources/images/adding_boost_unit_test_file.png)    
 
 ### Display Test Cases  
 
-In order for the Boost Unit Test Adapter to enumerate the list of available unit tests in a Boost Unit Test project, the project should be successfully built first. Once the project is successfully built, the test cases are enumerated in the Test Explorer window as shown in the below snippet.  
+In order for the Boost Unit Test Adapter to enumerate the list of available unit tests in a Boost Unit Test project, the project should be successfully built first. Once the project is successfully built, the test cases are enumerated in the Test Explorer window as shown in the below snippet.
 
 ![image](resources/images/enumerated_tests.png)  
 
@@ -167,7 +166,7 @@ If the Test Explorer Window is not visible, it can be accessed here via the menu
 
 ### Run All Test Cases  
 
-When the __Run All__ button is clicked, all __enabled__ test cases are executed and test explorer window is updated accordingly. The passed and failed test cases are listed separately. Successful unit tests are indicated via a green icon while failed tests are indicated via a red icon. In case a discovered test case cannot be found whilst trying to execute a test, the test will be indicated by a yellow triangle.
+When the __Run All__ button is clicked, all __enabled__ test cases are executed and test explorer window is updated accordingly. The passed and failed test cases are listed separately. Successful unit tests are indicated via a green _success_ icon while failed tests are indicated via a red _failed_ icon. In case a discovered test case cannot executed or located, the test will be flagged with a yellow _warning_ triangle.
 
 ![image](resources/images/run_all_execution.png)  
 
@@ -179,7 +178,7 @@ Note that pressing __Run All__ will not execute tests which are explicitly disab
 
 Test cases can be executed individually by selecting the desired test cases, then right clicking on them and then clicking the __Run Selected Tests__ option. Their execution can again be monitored by selecting __Tests__ in the drop down menu available in the __Output window__.
 
-Note that this functionality also works on disabled test cases, that is, they will still be run if they are selected.
+Note that this functionality also works on disabled test cases, that is, they will still be run if they are explicitly selected.
 
 ![image](resources/images/run_selected_tests.png)  
 
@@ -199,11 +198,11 @@ The test cases can be grouped by any of the four options given in the table belo
 ![image](resources/images/group_by_project.png)  
 
 - Grouping by Traits/Suites:  
-By selecting the Traits option in the Test Explorer Window, the test cases are grouped via the test suite they fall under, any labels which are used as decoration as well as their status (enabled or disabled). If any of the test cases does not belong to any test suite, then it falls under the Master Test Suite.  
+By selecting the Traits option in the Test Explorer Window, the test cases are grouped via the test suite they fall under, any labels which are used as decoration as well as their status (enabled or disabled). If any of the test cases does not belong to any test suite, then it falls under the Master Test Suite.
 ![image](resources/images/group_by_traits.png)  
 
 - Grouping by Outcome:  
-By default, the test cases are grouped by outcome, with execution times listed.  
+By default, the test cases are grouped by outcome, with execution times listed.
 ![image](resources/images/group_by_outcome.png)  
 
 - Grouping by Duration:  
@@ -211,7 +210,7 @@ By default, the test cases are grouped by outcome, with execution times listed.
 
 ### Find the Test Case Location in Source
 
-The source file name as well as the line number of a unit test is displayed in the lower pane of the Test Explorer Window. Clicking on these hyper links will focus the source code window on the file and line in question. Additionally, double-clicking a test case will also navigate to the test case source code.
+The source file name as well as the line number of a unit test is displayed in the lower pane of the Test Explorer Window. Clicking on these hyperlinks will focus the source code window on the file and line in question. Additionally, double-clicking a test case will also navigate to the test case source code.
 
 ![image](resources/images/unit_test_location.png)  
 
@@ -249,24 +248,24 @@ Test cases can be grouped using the _Playlist_ feature. After selecting a series
 
 ![image](resources/images/save_new_playlist.png)  
 
-By selecting the Playlist option in the __Test Explorer__ window, all the test cases of the particular playlist are displayed and can be executed.  
+By selecting the Playlist option in the __Test Explorer__ window, all the test cases of the particular playlist are displayed and can be executed.
 
 ![image](resources/images/myPlaylist.png)  
 
 ### Debug Unit Tests Using Test Explorer Window  
 
 The unit test cases can be debugged using the __Test Explorer__ Window in the following manner:
-1. Select the test cases to be debugged.  Assuming breakpoints have been already set in the code that is going to be debugged, right click on the applicable test case and select __Debug Selected Tests__.  
+1. Select the test cases to be debugged. Assuming breakpoints have been already set in the code that is going to be debugged, right click on the applicable test case and select __Debug Selected Tests__.
 
 ![image](resources/images/debug_selected_tests.png)  
 
 2. The debug point would get hit and then the unit tests can be debugged normally via the Visual Studio debug functions/keyboard shortcuts.
-3. After the debug run is complete, the result of the test case is shown in the __Test Explorer__ Window.  
-4. If all the test cases in the solution need to be debugged, go to: __Test__ -> __Debug__ -> __All Tests__. All the test cases can be debugged and the result would be displayed in the __Test Explorer__ Window.  
+3. After the debug run is complete, the result of the test case is shown in the __Test Explorer__ Window.
+4. If all the test cases in the solution need to be debugged, go to: __Test__ -> __Debug__ -> __All Tests__. All the test cases can be debugged and the result would be displayed in the __Test Explorer__ Window.
 
 ### Detect from within a unit test that the test is being executed using the Boost Unit Test Adapter
 
-Whenever a Boost Unit Test is executed using the Boost Unit Test Adapter, the environment variable __BUTA__ is set.  A developer might find this useful, in case he/she wants to increase the logging verbosity generated to the standard output by his/her code (not to be confused with the one generated by the boost unit test framework) only when the Boost Unit Test Adapter is executing the test.
+Whenever a Boost Unit Test is executed using the Boost Unit Test Adapter, the environment variable __BUTA__ is set. A developer might find this useful, in case he/she wants to increase the logging verbosity generated to the standard output by his/her code (not to be confused with the one generated by the Boost unit test framework) only when the Boost Unit Test Adapter is executing the test.
 
 ### Analyzing Code Coverage for Boost Tests
 __[Available for MS Visual Studio 2015 Enterprise]__  
@@ -276,13 +275,13 @@ Code coverage can be analyzed via the Boost unit tests discovered through the te
 
 Apart from analyzing code coverage of all the tests, tests can be individually selected and code coverage metrics can be identified for the selected subset via the right-click context menu or via the __Test__ -> __Analyze Code Coverage__ -> __Selected Tests__ menu option.
 
-Note that code coverage does not report standard output, standard error and memory leak information for executed tests. In order to minimise executable re-loading, tests are executed in batches and as a result, standard output, standard error and memory leaks cannot be distinguished per test case.  The difference in the execution behaviour can be seen via the Tests output log window as shown in the snippets below.
+Note that code coverage does not report standard output, standard error and memory leak information for executed tests. In order to minimise executable re-loading, tests are executed in batches and as a result, standard output, standard error and memory leaks cannot be distinguished per test case. The difference in the execution behaviour can be seen via the Tests output log window as shown in the snippets below.
 
 ![image](resources/images/running_tests_not_in_code_coverage_mode.png)  
 
 ![image](resources/images/running_tests_in_code_coverage_mode.png)  
 
-The top snippet shows the tests being executed __not__ for code coverage analysis purposes and as it can be noticed the tests are executed individually. This is done so as to permit the extraction of the standard output and the detection of memory leaks.  
+The top snippet shows the tests being executed __not__ for code coverage analysis purposes and as it can be noticed the tests are executed individually. This is done so as to permit the extraction of the standard output and the detection of memory leaks.
 
 The bottom snippet shows the tests being executed for code coverage purposes and as it can be noticed the tests are executed in a batch, grouped at a test suite level.
 
@@ -357,27 +356,29 @@ For further information on how to configure filters, please refer to [sample _.r
 
 #### Force Run Explicitly Disabled Tests
 
-By default, tests which are explicitly disabled using the Boost decorators _utf::disabled()_ and <i>uft::enable_if</i> are not executed when __Run All__ is pressed. By setting the `<RunDisabledTests>` option to `true` in the _.runsettings_ file, any explicitly disabled tests will also be run when __Run All__ is pressed.
+By default, tests which are explicitly disabled using the Boost decorators _utf::disabled()_ and _uft::enable_if_ are not executed when __Run All__ is pressed. By setting the `<RunDisabledTests>` option to `true` in the _.runsettings_ file, any explicitly disabled tests will also be run when __Run All__ is pressed.
 
 #### Force List Content Discovery
 
-In order to deem a test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost.Test eye-catchers. Unfortunately, this does not work if Boost.Test is dynamically linked. In order to force the use of `--list_content=DOT` and benefit from improved discovery, set the `<ForceBoostVersion>` configuration option to the Boost version which was used for the development of the test module. Note that this configuration element is implied to be set as `<ForceBoostVersion>1.59</ForceBoostVersion>` if the test module uses the `.test.boostd.exe` or `.test.boost.exe` file extension.
+In order to deem a test module executable as safe, the Boost Unit Test Adapter will check the debug symbols for the generated executable for Boost.Test eye-catchers. Unfortunately, this does not work if Boost.Test is dynamically linked. In order to force the use of `--list_content=DOT` and benefit from improved discovery, set the `<ForceBoostVersion>` configuration option to the Boost version which was used for the development of the test module.
+
+Alternatively, should the test module file name (including extension) ends in `test.boostd.exe` or `test.boost.exe`, the adapter assumes that the module is a safe Boost.Test module. Note that the `<ForceBoostVersion>` configuration element is implied to be set as `<ForceBoostVersion>1.59</ForceBoostVersion>` if the test module ends in either `test.boostd.exe` or `test.boost.exe`.
 
 #### Utilization of an External Test Runner
 
-The Boost Unit Test Adapter supports the utilization of an External Test Runner for test discovery and test execution. This is useful in case a user, for example, wants to compile the Boost unit tests project as a dll rather than as an executable.
+The Boost Unit Test Adapter supports the utilization of an External Test Runner for test discovery and test execution. This is useful in case a user, for example, wants to compile the Boost unit tests project as a dll rather than as an executable or should the test module require additional command-line arguments for correct operation.
 
-The example configuration described in this section will make use of the sister project [Boost External Test Runner](https://github.com/etas/boost-external-test-runner/blob/master/README.md) available at [GitHub](https://github.com/etas/boost-external-test-runner) but a user can use any other compatible Boost Test Runner as long as the test results are in the same format as those generated typically by the [Boost Unit Test Framework](http://www.boost.org/doc/libs/1_46_0/libs/test/doc/html/utf/user-guide/test-output/log-xml-format.html).  In addition, with respect to the test execution aspect, the same [argument structure](http://www.boost.org/doc/libs/1_46_0/libs/test/doc/html/utf/user-guide/runtime-config/run-by-name.html) as the Boost Unit Test Framework needs to be supported.
+The example configuration described in this section will make use of the sister project [Boost External Test Runner](https://github.com/etas/boost-external-test-runner/blob/master/README.md) available at [GitHub](https://github.com/etas/boost-external-test-runner) but a user can use any other compatible Boost Test Runner as long as the test results are in the same format as those generated typically by the [Boost Unit Test Framework](http://www.boost.org/doc/libs/1_46_0/libs/test/doc/html/utf/user-guide/test-output/log-xml-format.html). In addition, with respect to the test execution aspect, the same [argument structure](http://www.boost.org/doc/libs/1_46_0/libs/test/doc/html/utf/user-guide/runtime-config/run-by-name.html) as the Boost Unit Test Framework needs to be supported.
 
 ##### Tests Discovery Configuration
 
-If an [external test runner](https://github.com/boostorg/test/tree/develop/tools/console_test_runner) is used, the discovery process will still utilise the `--list_content = DOT` feature, however, all the work will be handled by the external test runner. For further details, please refer to the [sample configuration](resources/runsettings/sample-boost-external-test-runner.runsettings).
+If an [external test runner](https://github.com/boostorg/test/tree/develop/tools/console_test_runner) is used, the discovery process will still utilise the `--list_content=DOT` feature, however, all the work will be handled by the external test runner. For further details, please refer to the [sample configuration](resources/runsettings/sample-boost-external-test-runner.runsettings).
 
-The command generated is similar to the following, where  the sub-string __{source}__ is replaced with the full path and name of the project and __{boost-args}__ with the boost arguments required for `--list_content = DOT.`
+The command generated is similar to the following, where the sub-string __{source}__ is replaced with the full path of the test module and __{boost-args}__ with the Boost.Test arguments required for `--list_content=DOT`. For example, given the following command-line configuration: `C:\PROGRA~2\BoostExternalTestRunner.exe --test "{source}" {boost-args}`, the following command-line will be eventually executed for discovery purposes:
 
-`
-C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--list_content=DOT" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
-`
+```bat
+C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" --init "init_unit_test" "--list_content=DOT" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
+```
 
 ##### Tests Execution Configuration
 
@@ -389,7 +390,7 @@ The configuration of the execution phase is performed via the information elemen
  </ExternalTestRunner>
 ```
 
-  The Boost Unit Test Adapter will replace the sub-string __{source}__ with the full path and name of the project and __{boost-args}__ with the boost arguments so as to run the test.  An example of the command generated is
+The Boost Unit Test Adapter will replace the sub-string __{source}__ with the full path and name of the project and __{boost-args}__ with the boost arguments so as to run the test. An example of the command generated is
 
 `
 C:\PROGRA~2\BoostExternalTestRunner.exe –-test "D:\dev\svn\SampleBoostProject\Debug\TestProject.dll" "--run_test=SpecialCharactersInIdentifier" "--log_format=xml" "--log_level=test_suite" "--log_sink=SpecialCharacters.exe.test.log.xml" "--report_format=xml" "--report_level=detailed" "--report_sink=SpecialCharacters.exe.test.report.xml" > "SpecialCharacters.exe.test.stdout.log" 2> "SpecialCharacters.exe.test.stderr.log"
@@ -411,10 +412,10 @@ The Boost Unit Test Adapter is released under the [Boost Software Licence - Vers
 
 The Boost Unit Test Adapter makes use of the below list of dynamically linked libraries for which we would like to thank their contributors:
 
-* [Apache __log4net v1.2.13__](http://logging.apache.org/log4net/) distributed under [Apache License Version 2.0](http://www.apache.org/licenses/LICENSE-2.0), which is used for logging purposes within the Boost Unit Test Adapter.  The legal copyright for [Apache __log4net__](http://logging.apache.org/log4net/) is __Copyright 2001-2006 The Apache Software Foundation__.
-* [__Boost__](http://www.boost.org/) libraries and examples distributed under [Boost Software License, Version 1.0](http://www.boost.org/LICENSE_1_0.txt), which are used for the external Boost Unit Test Adapter.  The copyright statement for the examples utilized on which the external Boost Test Adapater is heavily based upon is __(C) Copyright Gennadiy Rozental 2005-2007__.
-* [__NUnit__](http://www.nunit.org/) which is a unit-testing framework and is used to test the core functionality of the Boost Unit Test Adapter.  The Boost Unit Test Adapter Unit Test project was written using NUnit 2.6.4 and is released under the [NUnit License](http://nunit.org/nuget/license.html). The legal copyright statement for NUnit is [__Portions Copyright © 2002-2012 Charlie Poole or Copyright © 2002-2004 James W. Newkirk, Michael C. Two, Alexei A. Vorontsov or Copyright © 2000-2002 Philip A. Craig__](http://nunit.org/nuget/license.html).
-* [__FakeItEasy v1.13.1__](http://fakeiteasy.github.io/) which is used so as to easily mock classes in the unit test project of the Boost Unit Test Adapter.  This component is released under the [MIT license](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt) and its the legal copyright statement is [__Copyright (c) FakeItEasy contributors. (fakeiteasy@hagne.se)__](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt).
+* [Apache __log4net v1.2.13__](http://logging.apache.org/log4net/) distributed under [Apache License Version 2.0](http://www.apache.org/licenses/LICENSE-2.0), which is used for logging purposes within the Boost Unit Test Adapter. The legal copyright for [Apache __log4net__](http://logging.apache.org/log4net/) is __Copyright 2001-2006 The Apache Software Foundation__.
+* [__Boost__](http://www.boost.org/) libraries and examples distributed under [Boost Software License, Version 1.0](http://www.boost.org/LICENSE_1_0.txt), which are used for the external Boost Unit Test Adapter. The copyright statement for the examples utilized on which the external Boost Test Adapater is heavily based upon is __(C) Copyright Gennadiy Rozental 2005-2007__.
+* [__NUnit__](http://www.nunit.org/) which is a unit-testing framework and is used to test the core functionality of the Boost Unit Test Adapter. The Boost Unit Test Adapter Unit Test project was written using NUnit 2.6.4 and is released under the [NUnit License](http://nunit.org/nuget/license.html). The legal copyright statement for NUnit is [__Portions Copyright © 2002-2012 Charlie Poole or Copyright © 2002-2004 James W. Newkirk, Michael C. Two, Alexei A. Vorontsov or Copyright © 2000-2002 Philip A. Craig__](http://nunit.org/nuget/license.html).
+* [__FakeItEasy v1.13.1__](http://fakeiteasy.github.io/) which is used so as to easily mock classes in the unit test project of the Boost Unit Test Adapter. This component is released under the [MIT license](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt) and its the legal copyright statement is [__Copyright (c) FakeItEasy contributors. (fakeiteasy@hagne.se)__](https://github.com/FakeItEasy/FakeItEasy/blob/master/License.txt).
 * [__ANTLR4__](http://www.antlr.org/) which was used to generate the DOT language parser and parse DOT content during runtime. The ANTLR4 runtime and the DOT language grammar components are released under the [BSD license](https://github.com/antlr/antlr4/blob/master/LICENSE.txt) and its the legal copyright statement is [__Copyright © 2015 Terence Parr, Sam Harwell__](https://github.com/antlr/antlr4/blob/master/LICENSE.txt)).
 
 ## Appendix

@@ -1,6 +1,6 @@
 # Continuous Integration with AppVeyor
 
-The Boost Unit Unit Test Adapter project is currently being built using [AppVeyor](http://www.appveyor.com)'s continuous integration services. The [main repository](http://www.github.com/etas/vs-boost-unit-test-adapter) includes [appveyor.yml](https://github.com/etas/vs-boost-unit-test-adapter/blob/master/appveyor.yml) which should allow for easier setup of an AppVeyor project.
+The Boost Unit Test Adapter project is currently being built using [AppVeyor](http://www.appveyor.com)'s continuous integration services. The [main repository](http://www.github.com/etas/vs-boost-unit-test-adapter) includes [appveyor.yml](https://github.com/etas/vs-boost-unit-test-adapter/blob/master/appveyor.yml) which should allow for easier setup of an AppVeyor project.
 
 ## AppVeyor Build Procedure
 

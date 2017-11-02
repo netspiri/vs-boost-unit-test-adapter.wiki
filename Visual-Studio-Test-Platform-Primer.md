@@ -47,7 +47,7 @@ When a user decides to execute the tests, a separate `vstest.executionengine` pr
 ## Additional Notes
 
 - Consider defining breakpoints programmatically within the code since it can get a bit difficult to debug the test adapter since it runs in a different process.
-- It is possible to communicate additional details (using primitive data types) between the discovery and execution phases via `TestProperty`s. Refer to `TestObject.GetPropertyValue`, `TestObject.SetPropertyValue`.
+- It is possible to communicate additional details (using primitive data types) between the discovery and execution phases via `TestProperty`s. Refer to `TestObject.GetPropertyValue` and `TestObject.SetPropertyValue`.
 
 ## References
 

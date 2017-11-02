@@ -76,8 +76,7 @@ In order to keep the settings file as simple to read and use, external test runn
         <TestBatchStrategy>TestSuite</TestBatchStrategy>
 
         <!--
-        RunDisabledTests - Set to 'true'|'1' to force explicitly disabled tests to be run with any
-        other enabled tests if "Run all..." is pressed. By default, only enabled tests are run.
+        RunDisabledTests - Set to 'true'|'1' to force explicitly disabled tests to be run with any other enabled tests if "Run all..." is pressed. By default, only enabled tests are run.
         Default: 'false'|'0'
         -->
         <RunDisabledTests>true</RunDisabledTests>
